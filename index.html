@@ -26,33 +26,42 @@
             line-height: 1.65;
         }
 
-        /* ===== HERO SECTION ===== */
+        /* ===== HERO SECTION WITH TOP-LEFT LOGO & 3D ANATOMY ===== */
         .hero {
             position: relative;
             background:
-                radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.16), transparent 45%),
+                radial-gradient(circle at 75% 30%, rgba(212, 175, 55, 0.15), transparent 45%),
                 linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 58%, var(--navy-light) 100%);
             color: #fff;
-            padding: 26px 20px 118px;
+            padding: 20px 20px 124px;
             overflow: hidden;
-            text-align: center;
         }
 
-        /* 3D Anatomical Background Image Layer */
+        /* 3D Anatomical Background Image on the Right */
         .hero-bg-photo {
             position: absolute;
-            inset: 0;
-            width: 100%;
+            top: 0;
+            right: 0;
+            width: 52%;
             height: 100%;
             object-fit: cover;
-            object-position: center 35%;
-            opacity: 0.24;
-            filter: saturate(1.15) contrast(1.08);
+            object-position: center 25%;
+            opacity: 0.32;
+            filter: saturate(1.2) contrast(1.1);
             mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 35%, transparent 100%);
-            mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 75% at 65% 45%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 75% at 65% 45%, #000 40%, transparent 100%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        /* Responsive Background Adjust for Mobile */
+        @media (max-width: 768px) {
+            .hero-bg-photo {
+                width: 100%;
+                opacity: 0.2;
+                object-position: right 25%;
+            }
         }
 
         .hero::after {
@@ -61,93 +70,83 @@
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(5, 12, 26, 0.58) 0%,
-                rgba(12, 31, 61, 0.42) 55%,
-                rgba(5, 12, 26, 0.78) 100%
+                rgba(5, 12, 26, 0.45) 0%,
+                rgba(12, 31, 61, 0.35) 55%,
+                rgba(5, 12, 26, 0.75) 100%
             );
             pointer-events: none;
             z-index: 0;
         }
 
-        /* Myanmar Kanote Top Ornamental Strip */
-        .kanote-top {
+        /* Top-Left Logo Brand Container */
+        .brand-container {
             position: relative;
             z-index: 2;
-            max-width: 720px;
+            max-width: 1040px;
             margin: 0 auto 28px;
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 12px;
         }
-        .kanote-line {
-            flex: 1;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(247, 217, 122, 0.75), var(--gold-main));
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 14px rgba(247, 217, 122, 0.4);
         }
-        .kanote-line.right {
-            background: linear-gradient(90deg, var(--gold-main), rgba(247, 217, 122, 0.75), transparent);
-        }
-        .kanote-svg {
-            width: 120px;
-            height: 36px;
-            flex-shrink: 0;
+        .brand-title {
+            color: var(--gold-bright);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
         }
 
+        /* Hero Centered Content (Shifted Higher Up) */
         .hero-content {
             position: relative;
             z-index: 2;
             max-width: 820px;
-            margin: 0 auto;
-        }
-        .hero-badge {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(247, 217, 122, 0.48);
-            color: var(--gold-bright);
-            padding: 5px 16px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            margin-bottom: 16px;
+            margin: 10px auto 0;
+            text-align: center;
         }
         .hero h1 {
-            font-size: clamp(2rem, 5vw, 3rem);
+            font-size: clamp(2.1rem, 5.2vw, 3.2rem);
             font-weight: 800;
-            line-height: 1.22;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
         }
         .hero h1 .gold-text {
             background: linear-gradient(90deg, #fff0b8, var(--gold-bright), var(--gold-main), #f9e498);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .kanote-divider {
+        .star-divider {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin: 12px auto 18px;
-            max-width: 240px;
+            margin: 8px auto 16px;
+            max-width: 200px;
         }
-        .kanote-divider span {
+        .star-divider span {
             flex: 1;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold-bright));
         }
-        .kanote-divider span.r {
+        .star-divider span.r {
             background: linear-gradient(90deg, var(--gold-bright), transparent);
         }
 
-        /* Strictly 2-Line Subtitle */
+        /* Strict 2-Line Subtitle */
         .hero-subtitle {
             color: rgba(255, 255, 255, 0.94);
-            font-size: clamp(0.84rem, 2.25vw, 1.06rem);
+            font-size: clamp(0.85rem, 2.3vw, 1.05rem);
             line-height: 1.6;
             max-width: 760px;
-            margin: 0 auto 28px;
+            margin: 0 auto 26px;
         }
         .hero-subtitle .line-1,
         .hero-subtitle .line-2 {
@@ -159,7 +158,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 14px;
         }
         .btn-gold {
             background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
@@ -193,6 +192,7 @@
             background: rgba(255, 255, 255, 0.16);
         }
 
+        /* Golden Wave Divider */
         .hero-wave {
             position: absolute;
             bottom: -1px;
@@ -211,6 +211,7 @@
             z-index: 3;
         }
 
+        /* Overview Hub selector */
         .overview-hub {
             display: none;
             background: #fff;
@@ -309,6 +310,7 @@
             background: linear-gradient(90deg, var(--gold-main), rgba(212, 175, 55, 0.08));
         }
 
+        /* ===== MODULE CARDS GRID ===== */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -391,7 +393,7 @@
 <body>
 
     <header class="hero">
-        <!-- Put your 3D anatomical reference image at assets/physiology-bg.jpg in GitHub Pages -->
+        <!-- 3D Anatomical Human Image Background -->
         <img
             src="assets/physiology-bg.jpg"
             alt=""
@@ -400,30 +402,18 @@
             onerror="this.style.display='none';"
         >
 
-        <!-- Myanmar Kanote Top Ornamental Strip -->
-        <div class="kanote-top">
-            <div class="kanote-line"></div>
-            <svg class="kanote-svg" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M60 4 C54 12, 48 16, 48 22 C48 27, 53 31, 60 31 C67 31, 72 27, 72 22 C72 16, 66 12, 60 4 Z"
-                      stroke="#f7d97a" stroke-width="1.8" fill="rgba(212,175,55,0.2)"/>
-                <path d="M60 11 C57 16, 55 19, 55 22 C55 25, 57 27, 60 27 C63 27, 65 25, 65 22 C65 19, 63 16, 60 11 Z"
-                      fill="#f7d97a"/>
-                <path d="M46 22 C36 22, 30 14, 20 14 C12 14, 8 18, 12 22 C16 26, 22 22, 22 18"
-                      stroke="#f7d97a" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M42 26 C34 29, 26 28, 18 26" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M74 22 C84 22, 90 14, 100 14 C108 14, 112 18, 108 22 C104 26, 98 22, 98 18"
-                      stroke="#f7d97a" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M78 26 C86 29, 94 28, 102 26" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-            <div class="kanote-line right"></div>
+        <!-- Top-Left Logo and Brand Name -->
+        <div class="brand-container">
+            <img src="assets/logo.png" alt="PHYSIOLOGY101 Logo" class="brand-logo">
+            <div class="brand-title">PHYSIOLOGY101</div>
         </div>
 
+        <!-- Centered Hero Content -->
         <div class="hero-content">
-            <span class="hero-badge">MEDICAL PHYSIOLOGY LEARNING HUB</span>
             <h1><span class="gold-text">PHYSIOLOGY101</span></h1>
-            <div class="kanote-divider">
+            <div class="star-divider">
                 <span></span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#f7d97a">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#f7d97a">
                     <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
                 </svg>
                 <span class="r"></span>
@@ -446,6 +436,7 @@
     </header>
 
     <main class="container">
+        <!-- Overview Hub Selector Panel -->
         <section id="overviewHub" class="overview-hub" aria-label="Overview Lectures">
             <div class="overview-hub-head">
                 <h2>Overview Lectures ရွေးချယ်ရန်</h2>
@@ -467,8 +458,9 @@
             </div>
         </section>
 
+        <!-- Guide Banner -->
         <div class="highlight-bar">
-            <p><strong>လမ်းညွှန်:</strong> Overview Lectures မှ သက်ဆိုင်ရာ System ကို ရွေးချယ်ကြည့်ရှုနိုင်ပြီး Full Lectures များကို Members Only မှ လေ့လာနိုင်ပါသည်။</p>
+            <p><strong>💡 လမ်းညွှန်:</strong> Overview Lectures မှ သက်ဆိုင်ရာ System ကို ရွေးချယ်ကြည့်ရှုနိုင်ပြီး Full Lectures များကို Members Only မှ လေ့လာနိုင်ပါသည်။</p>
             <a href="respiratory/full-lectures/index.html" style="color:#0c1f3d; font-weight:800; text-decoration:none; font-size:0.9rem;">Members Only →</a>
         </div>
 
@@ -478,6 +470,7 @@
         </div>
 
         <div class="grid">
+            <!-- Respiratory Module -->
             <div class="module-card">
                 <div class="card-top">
                     <div class="icon-box">
@@ -497,6 +490,7 @@
                 </div>
             </div>
 
+            <!-- Cardiovascular Module -->
             <div class="module-card coming">
                 <div class="card-top">
                     <div class="icon-box">
@@ -514,6 +508,7 @@
                 </div>
             </div>
 
+            <!-- Renal Module -->
             <div class="module-card coming">
                 <div class="card-top">
                     <div class="icon-box">
