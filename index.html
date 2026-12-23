@@ -3,286 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Physiology Learning Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <title>PHYSIOLOGY101 | Medical Physiology Learning Hub</title>
     <style>
+        :root {
+            --navy-deep: #071124;
+            --navy-mid: #0f2547;
+            --navy-light: #1a3b6e;
+            --gold-bright: #f5d061;
+            --gold-main: #d4af37;
+            --gold-soft: #b89128;
+            --bg-page: #f4f6fa;
+            --card-bg: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #526074;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: 'Pyidaungsu', sans-serif, system-ui;
-            background-color: #f0f2f5;
-            color: #333;
-            line-height: 1.6;
+            font-family: 'Pyidaungsu', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.65;
         }
-        .hero-section {
-            position: relative;
-            background: linear-gradient(135deg, #0f2042, #1e3c72, #2a5298);
-            color: white;
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 135px 8% 60px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-        /* အပေါ်ထိပ် Welcome to PHYSIOLOGY101 Bling-Bling Banner */
-        .top-welcome-banner {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 5;
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 32px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.62);
-            border: 1.5px solid rgba(255, 223, 128, 0.65);
+
+        /* ===== TOP NAVIGATION ===== */
+        .navbar {
+            background: rgba(7, 17, 36, 0.96);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
             backdrop-filter: blur(8px);
-            box-shadow: 0 0 24px rgba(255, 215, 100, 0.4), inset 0 0 14px rgba(255, 255, 255, 0.14);
-            max-width: 96vw;
         }
-        .welcome-text {
-            font-family: 'Cinzel', Georgia, serif;
-            font-weight: 900;
-            font-size: 2.6rem;
-            line-height: 1.15;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #fff3b0, #ffd166, #ffffff, #ffd166, #fff3b0);
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shimmerText 3.2s linear infinite;
-            text-shadow: 0 0 18px rgba(255, 214, 102, 0.5);
-             }
-        .sparkle {
-            font-size: 2rem;
-            line-height: 1;
-            display: inline-block;
-            flex-shrink: 0;
-            animation: blingPulse 1.6s ease-in-out infinite alternate;
-        }
-        .sparkle:last-child {
-            animation-delay: 0.8s;
-        }
-        @keyframes shimmerText {
-            0% { background-position: 0% center; }
-            100% { background-position: 250% center; }
-        }
-        @keyframes blingPulse {
-            0% {
-                transform: scale(0.85) rotate(-12deg);
-                opacity: 0.65;
-                filter: drop-shadow(0 0 3px #ffe066);
-            }
-            100% {
-                transform: scale(1.2) rotate(12deg);
-                opacity: 1;
-                filter: drop-shadow(0 0 10px #ffd43b);
-            }
-        }
-
-        /* ဘယ်ဘက်ခြမ်း စာသား */
-        .hero-left {
-            flex: 1;
-            z-index: 2;
-            text-align: left;
-            padding-right: 30px;
-        }
-        .hero-left h1 {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            font-weight: 800;
-            line-height: 1.2;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-            letter-spacing: 0.5px;
-            }
-        .hero-left p {
-            font-size: 1.25rem;
-            color: #e0e6ed;
-            font-weight: 500;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-        }
-
-        /* ညာဘက်ခြမ်း Logo Video */
-        .hero-right {
-            flex: 1;
+        .nav-inner {
+            max-width: 1040px;
+            margin: 0 auto;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            z-index: 2;
-            height: 100%;
+            gap: 12px;
         }
-        .video-container {
-            width: 100%;
-            max-width: 450px;
-            aspect-ratio: 1 / 1;
-            border-radius: 20px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            font-size: 1.1rem;
+        }
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-soft));
+            color: var(--navy-deep);
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+        }
+        .brand span {
+            color: var(--gold-bright);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn {
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-btn-outline {
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 208, 97, 0.55);
+        }
+        .nav-btn-outline:hover {
+            background: rgba(245, 208, 97, 0.12);
+        }
+
+        /* ===== HERO SECTION WITH GOLD WAVES ===== */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 82% 20%, rgba(212, 175, 55, 0.16), transparent 42%),
+                linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 55%, var(--navy-light) 100%);
+            color: #fff;
+            padding: 64px 20px 108px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            border: 3px solid rgba(255, 255, 255, 0.2);
-            background: #000;
+            text-align: center;
         }
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
+        /* Subtle diagonal gold shimmer lines */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                -25deg,
+                rgba(212, 175, 55, 0.04) 0px,
+                rgba(212, 175, 55, 0.04) 1px,
+                transparent 1px,
+                transparent 44px
+            );
             pointer-events: none;
         }
-        video::-webkit-media-controls {
-            display: none !important;
-        }
-
-        .scroll-hint {
-            position: absolute;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%);
+        .hero-content {
+            position: relative;
             z-index: 2;
-            font-size: 0.95rem;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-            animation: bounce 2s infinite;
+            max-width: 780px;
+            margin: 0 auto;
         }
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
-            40% { transform: translate(-50%, -10px); }
-            60% { transform: translate(-50%, -5px); }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(245, 208, 97, 0.45);
+            color: var(--gold-bright);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+        .hero h1 .gold-text {
+            background: linear-gradient(90deg, var(--gold-bright), var(--gold-main), #fff1b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-divider {
+            width: 76px;
+            height: 3px;
+            margin: 14px auto 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold-main), transparent);
+        }
+        .hero p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.02rem;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            color: var(--navy-deep);
+            text-decoration: none;
+            font-weight: 800;
+            padding: 12px 24px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.45);
+        }
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.16);
         }
 
-        @media (max-width: 900px) {
-            .hero-section {
-                flex-direction: column;
-                justify-content: center;
-                text-align: center;
-                padding: 120px 16px 40px;
-                height: auto;
-                min-height: 100vh;
-            }
-            .top-welcome-banner {
-                top: 16px;
-                gap: 8px;
-                padding: 10px 18px;
-                border-radius: 24px;
-            }
-            .welcome-text {
-                font-size: 1.55rem;
-                letter-spacing: 1.5px;
-                text-align: center;
-            }
-            .sparkle {
-                font-size: 1.25rem;
-            }
-            .hero-left {
-                padding-right: 0;
-                margin-bottom: 30px;
-            }
-            .hero-left h1 { font-size: 2.2rem; }
-            .hero-left p { font-size: 1.1rem; }
-            .video-container { max-width: 280px; }
-            .scroll-hint { position: relative; bottom: auto; margin-top: 30px; }
+        /* Layered Gold Wave Divider at bottom of Hero */
+        .hero-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 78px;
+            z-index: 1;
         }
 
+        /* ===== MAIN CONTAINER ===== */
         .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 0 20px;
+            max-width: 1040px;
+            margin: -26px auto 50px;
+            padding: 0 18px;
+            position: relative;
+            z-index: 3;
         }
-        .section-title {
-            font-size: 1.3rem;
-            color: #1e3c72;
-            margin-bottom: 20px;
-            border-left: 5px solid #1e3c72;
-            padding-left: 12px;
+
+        /* Subtle gold highlight strip */
+        .highlight-bar {
+            background: #fff;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-left: 5px solid var(--gold-main);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 28px rgba(7, 17, 36, 0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 34px;
         }
-        .module-card {
+        .highlight-bar p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+        .highlight-bar strong {
+            color: var(--navy-mid);
+        }
+
+        .section-heading {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #333;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            border: 1px solid #e1e4e8;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .section-heading h2 {
+            color: var(--navy-deep);
+            font-size: 1.4rem;
+        }
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-main), rgba(212, 175, 55, 0.08));
+        }
+
+        /* ===== MODULE CARDS GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 24px 22px;
+            border: 1px solid #e5e7eb;
+            border-top: 4px solid var(--gold-main);
+            box-shadow: 0 6px 20px rgba(7, 17, 36, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .module-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.15);
-            border-color: #2a5298;
+            box-shadow: 0 14px 30px rgba(7, 17, 36, 0.1);
+            border-top-color: var(--gold-bright);
         }
-        .module-info h2 {
-            font-size: 1.3rem;
-            color: #1e3c72;
-            margin-bottom: 5px;
+        .module-card.coming {
+            border-top-color: #cbd5e1;
+            opacity: 0.86;
         }
-        .module-info p {
-            font-size: 0.95rem;
-            color: #666;
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
         }
-        .arrow-icon {
-            font-size: 1.5rem;
-            color: #2a5298;
-            font-weight: bold;
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--navy-mid), var(--navy-deep));
+            color: var(--gold-bright);
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            border: 1px solid rgba(212, 175, 55, 0.4);
         }
-        footer {
+        .status-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .pill-live {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .pill-soon {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .module-card h3 {
+            color: var(--navy-deep);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .module-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+        .card-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .card-btn {
+            flex: 1;
+            min-width: 110px;
             text-align: center;
-            padding: 20px;
-            color: #777;
-            font-size: 0.9rem;
-            margin-top: 60px;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+        .card-btn:hover { opacity: 0.9; }
+        .card-btn-primary {
+            background: var(--navy-mid);
+            color: #fff;
+            border: 1px solid var(--navy-mid);
+        }
+        .card-btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            color: var(--navy-deep);
+        }
+        .card-btn-disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy-deep);
+            color: rgba(255, 255, 255, 0.72);
+            text-align: center;
+            padding: 26px 18px;
+            border-top: 2px solid var(--gold-main);
+            font-size: 0.88rem;
+        }
+        footer strong {
+            color: var(--gold-bright);
         }
     </style>
 </head>
 <body>
 
-    <div class="hero-section">
-        <div class="top-welcome-banner">
-            <span class="sparkle">✨</span>
-            <span class="welcome-text">Welcome to PHYSIOLOGY101</span>
-            <span class="sparkle">✦</span>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-mark">P1</div>
+                <div>PHYSIOLOGY<span>101</span></div>
+            </a>
+            <div class="nav-actions">
+                <a href="respiratory/overview/index.html" class="nav-btn nav-btn-outline">Free Overview</a>
+            </div>
         </div>
+    </nav>
 
-        <div class="hero-left">
-            <h1>🩺 Physiology Learning Hub</h1>
-              <p>ဆေးပညာ Physiology သင်ခန်းစာများ စုစည်းရာနေရာ</p>
-        </div>
-
-        <div class="hero-right">
-            <div class="video-container">
-                <video autoplay loop muted playsinline preload="auto" src="myvideo.mp4"></video>
+    <!-- Hero Banner with Gold Wave & Lines -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">MEDICAL PHYSIOLOGY LEARNING HUB</span>
+            <h1><span class="gold-text">PHYSIOLOGY101</span></h1>
+            <div class="gold-divider"></div>
+            <p>Concept ကို အခြေခံပြီး အသေးစိတ် နားလည်လွယ်အောင် မြန်မာဘာသာဖြင့် ရှင်းပြထားသော Human Physiology သင်ခန်းစာများ</p>
+            <div class="hero-buttons">
+                <a href="respiratory/index.html" class="btn-gold">🚀 Respiratory Module စတင်ရန်</a>
+                <a href="respiratory/full-lectures/index.html" class="btn-glass">🔒 Full Lectures (Member Only)</a>
             </div>
         </div>
 
-        <div class="scroll-hint">⬇ အောက်သို့ ဆွဲကြည့်ရန်</div>
-    </div>
+        <!-- SVG Layered Wave with Thin Gold Stroke -->
+        <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68 L1440,120 L0,120 Z" fill="rgba(212,175,55,0.22)"/>
+            <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68" fill="none" stroke="#f5d061" stroke-width="2.5"/>
+            <path d="M0,84 C320,30 640,118 960,72 C1180,40 1320,66 1440,86 L1440,120 L0,120 Z" fill="#f4f6fa"/>
+        </svg>
+    </header>
 
-    <div class="container">
-        <h3 class="section-title">📚 Study Modules</h3>
+    <!-- Main Content -->
+    <main class="container">
+        <div class="highlight-bar">
+            <p><strong>💡 လေ့လာရန် လမ်းညွှန်:</strong> Overview ဗွီဒီယိုများကို အခမဲ့ ကြည့်ရှုနိုင်ပြီး Full Lectures များကို Member ဝင်၍ စနစ်တကျ လေ့လာနိုင်ပါသည်။</p>
+            <a href="respiratory/full-lectures/index.html" style="color:#0f2547; font-weight:800; text-decoration:none; font-size:0.9rem;">Member Access →</a>
+        </div>
 
-        <a href="respiratory/index.html" class="module-card">
-            <div class="module-info">
-                <h2>🫁 Respiratory Module</h2>
-                <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ Physiology သင်ခန်းစာ ဗွီဒီယိုများ</p>
+        <div class="section-heading">
+            <h2>သင်ခန်းစာ Module များ</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="grid">
+            <!-- Respiratory Module -->
+            <div class="module-card">
+                <div class="card-top">
+                    <div class="icon-box">🫁</div>
+                    <span class="status-pill pill-live">Available Now</span>
+                </div>
+                <h3>Respiratory Physiology</h3>
+                <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ ခြုံငုံသုံးသပ်ချက်များနှင့် Mechanics of Breathing အပါအဝင် အသေးစိတ် သင်ခန်းစာများ။</p>
+                <div class="card-links">
+                    <a href="respiratory/overview/index.html" class="card-btn card-btn-primary">Overview</a>
+                    <a href="respiratory/full-lectures/index.html" class="card-btn card-btn-gold">Full Lectures</a>
+                </div>
             </div>
-            <div class="arrow-icon">➔</div>
-             </a>
-    </div>
+
+            <!-- Cardiovascular Module (Coming Soon) -->
+            <div class="module-card coming">
+                <div class="card-top">
+                    <div class="icon-box">❤️</div>
+                    <span class="status-pill pill-soon">Coming Soon</span>
+                </div>
+                <h3>Cardiovascular Physiology</h3>
+                <p>နှလုံးနှင့် သွေးလည်ပတ်မှု စနစ်ဆိုင်ရာ အခြေခံ သဘောတရားများနှင့် ECG နိဒါန်း သင်ခန်းစာများ။</p>
+                <div class="card-links">
+                    <span class="card-btn card-btn-disabled">မကြာမီ လာမည်</span>
+                </div>
+            </div>
+
+            <!-- Renal Module (Coming Soon) -->
+            <div class="module-card coming">
+                <div class="card-top">
+                    <div class="icon-box">🧬</div>
+                    <span class="status-pill pill-soon">Coming Soon</span>
+                </div>
+                <h3>Renal Physiology</h3>
+                <p>ကျောက်ကပ်၏ လုပ်ငန်းဆောင်တာများ၊ GFR နှင့် Fluid-Electrolyte Balance ဆိုင်ရာ သင်ခန်းစာများ။</p>
+                <div class="card-links">
+                    <span class="card-btn card-btn-disabled">မကြာမီ လာမည်</span>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <footer>
-        <p>&copy; 2026 Physiology Learning Hub</p>
+        <p>© 2026 <strong>PHYSIOLOGY101</strong> — Concept-Based Medical Physiology Learning Hub</p>
     </footer>
 
 </body>
 </html>
-            
-        
