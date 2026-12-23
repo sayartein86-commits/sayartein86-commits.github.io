@@ -11,7 +11,6 @@
             --navy-light: #193a6b;
             --gold-bright: #f7d97a;
             --gold-main: #d4af37;
-            --gold-soft: #a98322;
             --bg-page: #f4f6fa;
             --card-bg: #ffffff;
             --text-dark: #111827;
@@ -27,44 +26,43 @@
             line-height: 1.65;
         }
 
-        /* ===== HERO SECTION WITH KANOTE DECOR & PHYSIOLOGY BG ===== */
+        /* ===== HERO SECTION ===== */
         .hero {
             position: relative;
             background:
-                radial-gradient(circle at 80% 18%, rgba(212, 175, 55, 0.16), transparent 44%),
-                radial-gradient(circle at 18% 72%, rgba(25, 58, 107, 0.55), transparent 48%),
+                radial-gradient(circle at 78% 22%, rgba(212, 175, 55, 0.14), transparent 44%),
+                radial-gradient(circle at 22% 70%, rgba(25, 58, 107, 0.55), transparent 50%),
                 linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 56%, var(--navy-light) 100%);
             color: #fff;
-            padding: 26px 20px 114px;
+            padding: 26px 20px 116px;
             overflow: hidden;
             text-align: center;
         }
 
-        /* Subtle Diagonal Gold Lines */
         .hero::before {
             content: "";
             position: absolute;
             inset: 0;
             background-image: repeating-linear-gradient(
                 -28deg,
-                rgba(212, 175, 55, 0.035) 0px,
-                rgba(212, 175, 55, 0.035) 1px,
+                rgba(212, 175, 55, 0.03) 0px,
+                rgba(212, 175, 55, 0.03) 1px,
                 transparent 1px,
-                transparent 46px
+                transparent 48px
             );
             pointer-events: none;
             z-index: 0;
         }
 
-        /* Background Faint Human Physiology SVG Layer */
-        .physio-bg {
+        /* Ganong Cover-Inspired Faint Anatomical Figure Layer */
+        .ganong-bg {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.16;
+            opacity: 0.17;
         }
 
         /* Myanmar Kanote Top Ornamental Strip */
@@ -139,9 +137,9 @@
             background: linear-gradient(90deg, var(--gold-bright), transparent);
         }
         .hero p {
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 1.02rem;
-            max-width: 600px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.03rem;
+            max-width: 620px;
             margin: 0 auto 28px;
         }
         .hero-buttons {
@@ -157,6 +155,9 @@
             font-weight: 800;
             padding: 12px 24px;
             border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.98rem;
             box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -172,13 +173,13 @@
             font-weight: 700;
             padding: 12px 24px;
             border-radius: 10px;
+            font-size: 0.98rem;
             transition: background 0.2s ease;
         }
         .btn-glass:hover {
             background: rgba(255, 255, 255, 0.16);
         }
 
-        /* Layered Gold Wave Divider at bottom of Hero */
         .hero-wave {
             position: absolute;
             bottom: -1px;
@@ -197,6 +198,81 @@
             z-index: 3;
         }
 
+        /* Overview Hub Panel (Shown when Overview Lectures is clicked) */
+        .overview-hub {
+            display: none;
+            background: #fff;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-left: 5px solid var(--navy-mid);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(6, 15, 32, 0.09);
+            margin-bottom: 28px;
+        }
+        .overview-hub.open { display: block; }
+        .overview-hub-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .overview-hub-head h2 {
+            color: var(--navy-deep);
+            font-size: 1.2rem;
+        }
+        .close-hub-btn {
+            background: #f1f5f9;
+            color: var(--navy-deep);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .overview-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .overview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: var(--navy-deep);
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+        .overview-item.active:hover {
+            border-color: var(--gold-main);
+            background: #fffbeb;
+            transform: translateY(-2px);
+        }
+        .overview-item.soon {
+            opacity: 0.65;
+            pointer-events: none;
+        }
+        .tag-open {
+            font-size: 0.76rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .tag-soon {
+            font-size: 0.76rem;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
         .highlight-bar {
             background: #fff;
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -211,10 +287,7 @@
             gap: 12px;
             margin-bottom: 34px;
         }
-        .highlight-bar p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-        }
+        .highlight-bar p { color: var(--text-muted); font-size: 0.94rem; }
         .highlight-bar strong { color: var(--navy-mid); }
 
         .section-heading {
@@ -223,10 +296,7 @@
             gap: 12px;
             margin-bottom: 18px;
         }
-        .section-heading h2 {
-            color: var(--navy-deep);
-            font-size: 1.4rem;
-        }
+        .section-heading h2 { color: var(--navy-deep); font-size: 1.4rem; }
         .section-line {
             flex: 1;
             height: 1px;
@@ -255,10 +325,7 @@
             box-shadow: 0 14px 30px rgba(6, 15, 32, 0.1);
             border-top-color: var(--gold-bright);
         }
-        .module-card.coming {
-            border-top-color: #cbd5e1;
-            opacity: 0.9;
-        }
+        .module-card.coming { border-top-color: #cbd5e1; opacity: 0.9; }
         .card-top {
             display: flex;
             justify-content: space-between;
@@ -274,12 +341,8 @@
             display: grid;
             place-items: center;
             border: 1px solid rgba(212, 175, 55, 0.45);
-            box-shadow: 0 4px 12px rgba(6, 15, 32, 0.14);
         }
-        .icon-box svg {
-            width: 28px;
-            height: 28px;
-        }
+        .icon-box svg { width: 28px; height: 28px; }
         .status-pill {
             font-size: 0.78rem;
             font-weight: 700;
@@ -291,26 +354,10 @@
             color: #92400e;
             border: 1px solid rgba(212, 175, 55, 0.4);
         }
-        .pill-soon {
-            background: #f1f5f9;
-            color: #64748b;
-        }
-        .module-card h3 {
-            color: var(--navy-deep);
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-        }
-        .module-card p {
-            color: var(--text-muted);
-            font-size: 0.93rem;
-            margin-bottom: 18px;
-            flex: 1;
-        }
-        .card-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .pill-soon { background: #f1f5f9; color: #64748b; }
+        .module-card h3 { color: var(--navy-deep); font-size: 1.2rem; margin-bottom: 8px; }
+        .module-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 18px; flex: 1; }
+        .card-links { display: flex; gap: 10px; flex-wrap: wrap; }
         .card-btn {
             flex: 1;
             min-width: 110px;
@@ -320,25 +367,11 @@
             border-radius: 8px;
             font-size: 0.88rem;
             font-weight: 700;
-            transition: opacity 0.2s ease;
         }
-        .card-btn:hover { opacity: 0.9; }
-        .card-btn-primary {
-            background: var(--navy-mid);
-            color: #fff;
-            border: 1px solid var(--navy-mid);
-        }
-        .card-btn-gold {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
-            color: var(--navy-deep);
-        }
-        .card-btn-disabled {
-            background: #f1f5f9;
-            color: #94a3b8;
-            pointer-events: none;
-        }
+        .card-btn-primary { background: var(--navy-mid); color: #fff; }
+        .card-btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold-main)); color: var(--navy-deep); }
+        .card-btn-disabled { background: #f1f5f9; color: #94a3b8; pointer-events: none; }
 
-        /* ===== FOOTER ===== */
         footer {
             background: var(--navy-deep);
             color: rgba(255, 255, 255, 0.72);
@@ -352,46 +385,47 @@
 </head>
 <body>
 
-    <!-- Hero Banner with Myanmar Kanote Ornament, Faint Human Physiology Background & Gold Waves -->
     <header class="hero">
-
-        <!-- Faint Human Physiology Functional Line-Art Background -->
-        <svg class="physio-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left: Human Torso & Bronchial/Rib Outline -->
-            <g stroke="#f7d97a" stroke-width="1.6" fill="none">
-                <circle cx="150" cy="78" r="24"/>
-                <path d="M122,118 C110,132 100,165 104,225 C106,258 118,285 118,325 M178,118 C190,132 200,165 196,225 C194,258 182,285 182,325"/>
-                <path d="M150,104 L150,175 M150,152 C135,158 122,175 122,202 M150,152 C165,158 178,175 178,202"/>
-                <path d="M124,182 Q150,194 176,182 M122,204 Q150,216 178,204 M126,226 Q150,238 174,226"/>
-            </g>
-            <!-- Center-Bottom: Continuous ECG Pulse Wave -->
-            <path d="M0,250 L270,250 L292,250 L306,226 L320,250 L340,250 L352,272 L368,145 L386,308 L404,250 L432,250 L452,216 L474,250 L740,250 L762,250 L776,228 L790,250 L808,250 L820,270 L836,158 L852,298 L868,250 L894,250 L914,220 L934,250 L1200,250"
-                  stroke="#f7d97a" stroke-width="2" fill="none" stroke-linejoin="round"/>
-            <!-- Right: Circulatory & Cellular Functional Diagram -->
-            <g stroke="#f7d97a" stroke-width="1.5" fill="none">
-                <circle cx="1040" cy="140" r="68" stroke-dasharray="6 8"/>
-                <circle cx="1040" cy="140" r="46"/>
-                <circle cx="1040" cy="140" r="14"/>
-                <path d="M972,140 Q940,120 915,155 T870,130"/>
-                <path d="M1108,140 Q1140,165 1165,128"/>
-                <path d="M1040,208 L1040,295 M1040,245 L1008,275 M1040,245 L1072,275"/>
+        <!-- Ganong Cover-Inspired Faint Anatomical Human Silhouette -->
+        <svg class="ganong-bg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central Standing Human Figure (Classical Medical Atlas / Ganong Feel) -->
+            <g stroke="#f7d97a" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Head & Cranial Contour -->
+                <ellipse cx="600" cy="78" rx="34" ry="44" stroke-width="1.8"/>
+                <!-- Brain Sulci Hint -->
+                <path d="M578,66 C586,52 614,52 622,66 C625,76 618,86 600,86 C582,86 575,76 578,66 Z" stroke-width="1.1" stroke-dasharray="3 3"/>
+                <!-- Neck & Trachea -->
+                <path d="M584,119 L582,146 M616,119 L618,146" stroke-width="1.7"/>
+                <line x1="600" y1="122" x2="600" y2="188" stroke-width="1.5"/>
+                <!-- Shoulders & Torso Contour -->
+                <path d="M582,146 C534,154 504,174 494,218 C488,248 504,282 522,306 C536,326 544,358 544,415" stroke-width="1.9"/>
+                <path d="M618,146 C666,154 696,174 706,218 C712,248 696,282 678,306 C664,326 656,358 656,415" stroke-width="1.9"/>
+                <!-- Lungs Outline -->
+                <path d="M594,178 C562,178 540,202 542,242 C544,264 568,268 592,258 Z" stroke-width="1.3"/>
+                <path d="M606,178 C638,178 660,202 658,242 C656,264 632,268 608,258 Z" stroke-width="1.3"/>
+                <!-- Heart Silhouette -->
+                <path d="M612,216 C606,208 595,212 595,222 C595,233 612,244 612,244 C612,244 629,233 629,222 C629,212 618,208 612,216 Z" stroke-width="1.3"/>
+                <!-- Kidneys Outline -->
+                <ellipse cx="574" cy="282" rx="11" ry="18" stroke-width="1.2"/>
+                <ellipse cx="626" cy="282" rx="11" ry="18" stroke-width="1.2"/>
+                <!-- Aorta / Midline Vessel -->
+                <line x1="600" y1="244" x2="600" y2="352" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Subtle Anatomical Orbit Rings -->
+                <circle cx="600" cy="225" r="165" stroke-width="0.9" stroke-dasharray="2 8"/>
             </g>
         </svg>
 
-        <!-- Myanmar Kanote Top Decorative Banner (replaces old P1 / Free Overview navbar) -->
+        <!-- Myanmar Kanote Top Ornamental Strip -->
         <div class="kanote-top">
             <div class="kanote-line"></div>
             <svg class="kanote-svg" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Center Kanote Lotus / Flame Crest -->
                 <path d="M60 4 C54 12, 48 16, 48 22 C48 27, 53 31, 60 31 C67 31, 72 27, 72 22 C72 16, 66 12, 60 4 Z"
                       stroke="#f7d97a" stroke-width="1.8" fill="rgba(212,175,55,0.2)"/>
                 <path d="M60 11 C57 16, 55 19, 55 22 C55 25, 57 27, 60 27 C63 27, 65 25, 65 22 C65 19, 63 16, 60 11 Z"
                       fill="#f7d97a"/>
-                <!-- Left Swirling Kanote -->
                 <path d="M46 22 C36 22, 30 14, 20 14 C12 14, 8 18, 12 22 C16 26, 22 22, 22 18"
                       stroke="#f7d97a" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M42 26 C34 29, 26 28, 18 26" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
-                <!-- Right Swirling Kanote -->
                 <path d="M74 22 C84 22, 90 14, 100 14 C108 14, 112 18, 108 22 C104 26, 98 22, 98 18"
                       stroke="#f7d97a" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M78 26 C86 29, 94 28, 102 26" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
@@ -409,14 +443,13 @@
                 </svg>
                 <span class="r"></span>
             </div>
-            <p>Concept ကိုအခြေခံပြီး အသေးစိတ်နားလည်လွယ်အောင် မြန်မာဘာသာဖြင့် ရှင်းပြထားသော Human Physiology သင်ခန်းစာများ</p>
+            <p>Concept ကို အခြေခံပြီး အသေးစိတ် နားလည်လွယ်အောင် မြန်မာဘာသာဖြင့် ရှင်းပြထားသော<br>Human Physiology သင်ခန်းစာများ</p>
             <div class="hero-buttons">
-                <a href="respiratory/index.html" class="btn-gold">Respiratory Module စတင်ရန်</a>
-                <a href="respiratory/full-lectures/index.html" class="btn-glass">Full Lectures (Member Only)</a>
+                <button type="button" class="btn-gold" onclick="toggleOverviewHub()">Overview Lectures</button>
+                <a href="respiratory/full-lectures/index.html" class="btn-glass">Full Lectures (Members Only)</a>
             </div>
         </div>
 
-        <!-- Layered Gold Wave Divider at bottom of Hero -->
         <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68 L1440,120 L0,120 Z" fill="rgba(212,175,55,0.24)"/>
             <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68" fill="none" stroke="#f7d97a" stroke-width="2.5"/>
@@ -424,11 +457,32 @@
         </svg>
     </header>
 
-    <!-- Main Content -->
     <main class="container">
+        <!-- Overview Lectures Selector Panel -->
+        <section id="overviewHub" class="overview-hub" aria-label="Overview Lectures">
+            <div class="overview-hub-head">
+                <h2>Overview Lectures ရွေးချယ်ရန်</h2>
+                <button type="button" class="close-hub-btn" onclick="toggleOverviewHub()">ပိတ်ရန် ✕</button>
+            </div>
+            <div class="overview-list">
+                <a href="respiratory/overview/index.html" class="overview-item active">
+                    <span>Respiratory Overview</span>
+                    <span class="tag-open">ဖွင့်ရန် →</span>
+                </a>
+                <div class="overview-item soon">
+                    <span>Cardiovascular Overview</span>
+                    <span class="tag-soon">Coming Soon</span>
+                </div>
+                <div class="overview-item soon">
+                    <span>Renal Overview</span>
+                    <span class="tag-soon">Coming Soon</span>
+                </div>
+            </div>
+        </section>
+
         <div class="highlight-bar">
-            <p><strong>လေ့လာရန် လမ်းညွှန်:</strong> Overview ဗွီဒီယိုများကို အခမဲ့ ကြည့်ရှုနိုင်ပြီး Full Lectures များကို Member ဝင်၍ စနစ်တကျ လေ့လာနိုင်ပါသည်။</p>
-            <a href="respiratory/full-lectures/index.html" style="color:#0e2445; font-weight:800; text-decoration:none; font-size:0.9rem;">Member Access →</a>
+            <p><strong>လမ်းညွှန်:</strong> Overview Lectures မှ သက်ဆိုင်ရာ System ကို ရွေးချယ်ကြည့်ရှုနိုင်ပြီး Full Lectures များကို Members Only မှ လေ့လာနိုင်ပါသည်။</p>
+            <a href="respiratory/full-lectures/index.html" style="color:#0e2445; font-weight:800; text-decoration:none; font-size:0.9rem;">Members Only →</a>
         </div>
 
         <div class="section-heading">
@@ -437,7 +491,7 @@
         </div>
 
         <div class="grid">
-            <!-- Respiratory Module (Custom Anatomical Lungs SVG) -->
+            <!-- Respiratory Module -->
             <div class="module-card">
                 <div class="card-top">
                     <div class="icon-box">
@@ -445,21 +499,19 @@
                             <path d="M12 3v7"/>
                             <path d="M12 10c-2 0-4 1-5.5 2.5C5 14 4 16.5 4.2 19c.1 1.1 1 2 2.2 2h1.2c1.4 0 2.4-1 2.4-2.4V12"/>
                             <path d="M12 10c2 0 4 1 5.5 2.5C19 14 20 16.5 19.8 19c-.1 1.1-1 2-2.2 2h-1.2c-1.4 0-2.4-1-2.4-2.4V12"/>
-                            <path d="M9.5 14.5L7.5 16.5"/>
-                            <path d="M14.5 14.5l2 2"/>
                         </svg>
                     </div>
                     <span class="status-pill pill-live">Available Now</span>
                 </div>
                 <h3>Respiratory Physiology</h3>
-                <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ ခြုံငုံသုံးသပ်ချက်များ (Overview lectures) နှင့် အသေးစိတ် (Full lectures) သင်ခန်းစာများ။</p>
+                <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ ခြုံငုံသုံးသပ်ချက်များနှင့် Mechanics of Breathing အပါအဝင် အသေးစိတ် သင်ခန်းစာများ။</p>
                 <div class="card-links">
-                    <a href="respiratory/overview/index.html" class="card-btn card-btn-primary">Overview</a>
+                    <a href="respiratory/overview/index.html" class="card-btn card-btn-primary">Respiratory Overview</a>
                     <a href="respiratory/full-lectures/index.html" class="card-btn card-btn-gold">Full Lectures</a>
                 </div>
             </div>
 
-            <!-- Cardiovascular Module (Custom Anatomical Heart + Pulse SVG) -->
+            <!-- Cardiovascular Module -->
             <div class="module-card coming">
                 <div class="card-top">
                     <div class="icon-box">
@@ -477,5 +529,40 @@
                 </div>
             </div>
 
-            <!-- Renal Module (Custom Anatomical Kidneys SVG) -->
-            <div class="
+            <!-- Renal Module -->
+            <div class="module-card coming">
+                <div class="card-top">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8.5 5C5.8 5 4 7.4 4 10.5c0 3 1.8 5.5 4.2 5.5 1.1 0 2-.6 2.3-1.6.3-1-.2-1.8-.8-2.4-.5-.5-.5-1.5 0-2 .6-.6 1.1-1.4.8-2.4C10.2 6.1 9.5 5 8.5 5z"/>
+                            <path d="M15.5 5c2.7 0 4.5 2.4 4.5 5.5 0 3-1.8 5.5-4.2 5.5-1.1 0-2-.6-2.3-1.6-.3-1 .2-1.8.8-2.4.5-.5.5-1.5 0-2-.6-.6-1.1-1.4-.8-2.4.3-1.5 1-2.6 2-2.6z"/>
+                            <path d="M10.2 13.5v6"/>
+                            <path d="M13.8 13.5v6"/>
+                        </svg>
+                    </div>
+                    <span class="status-pill pill-soon">Coming Soon</span>
+                </div>
+                <h3>Renal Physiology</h3>
+                <p>ကျောက်ကပ်၏ လုပ်ငန်းဆောင်တာများ၊ GFR နှင့် Fluid-Electrolyte Balance ဆိုင်ရာ သင်ခန်းစာများ။</p>
+                <div class="card-links">
+                    <span class="card-btn card-btn-disabled">မကြာမီ လာမည်</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>PHYSIOLOGY101</strong> — Concept-Based Medical Physiology Learning Hub</p>
+    </footer>
+
+    <script>
+        function toggleOverviewHub() {
+            const hub = document.getElementById("overviewHub");
+            hub.classList.toggle("open");
+            if (hub.classList.contains("open")) {
+                hub.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+    </script>
+</body>
+</html>
