@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Lectures (Member Only) - Respiratory Module</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+        body {
+            font-family: 'Pyidaungsu', sans-serif, system-ui;
+            background-color: #f0f2f5;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .user-strip {
+            background: #0b162c;
+            color: #ffd166;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        .logout-btn {
+            background: #e63946;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .top-bar {
+            background: linear-gradient(135deg, #0f2042, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .top-bar h1 { font-size: 1.85rem; margin-bottom: 6px; }
+        .top-bar p { opacity: 0.92; }
+        .container {
+            max-width: 900px;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+        /* Locked Gate Card */
+        .gate-card {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-left: 6px solid #1e3c72;
+            border-radius: 14px;
+            padding: 28px 22px;
+            box-shadow: 0 8px 24px rgba(15, 32, 66, 0.08);
+            margin-bottom: 24px;
+        }
+        .gate-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .gate-card h2 {
+            color: #0f2042;
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+        }
+        .payment-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .payment-box ul {
+            margin-left: 18px;
+            margin-top: 8px;
+            color: #374151;
+        }
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .btn-navy { background: #1e3c72; color: #fff; }
+        .btn-telegram { background: #0088cc; color: #fff; }
+        .btn-messenger { background: #006aff; color: #fff; }
+        .btn-outline { background: #fff; color: #1e3c72; border: 1.5px solid #1e3c72; }
+
+        /* Protected Video Cards */
+        .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 28px;
+            border: 1px solid #e1e4e8;
+        }
+        .protected-player {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        .protected-player iframe {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 120px);
+            pointer-events: none;
+        }
+        .click-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            background: transparent;
+        }
+        .watermark {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 6;
+            background: rgba(0, 0, 0, 0.48);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            pointer-events: none;
+        }
+        .custom-controls {
+            background: #111827;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ctrl-btn {
+            background: #2a5298;
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .video-info { padding: 20px; }
+        .lecture-badge {
+            display: inline-block;
+            background: #e8eef8;
+            color: #1e3c72;
+            font-size: 0.82rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .video-info h2 { color: #1e3c72; font-size: 1.25rem; margin-bottom: 6px; }
+        .video-info p { color: #555; font-size: 0.95rem; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="user-strip">
+        <span id="student-label">Member access စစ်ဆေးနေပါသည်...</span>
+        <button class="logout-btn" id="logout-btn" style="display:none;" onclick="logout()">Log Out</button>
+    </div>
+
+    <div class="top-bar">
+        <h1>🎓 Respiratory Full Lectures</h1>
+        <p>Member Only — Approved Students Protected Streaming</p>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">⬅ Respiratory Module သို့ ပြန်သွားရန်</a>
+
+        <!-- Member မဟုတ်သေးပါက ပြမည့် Gate Card -->
+        <div id="member-gate" class="gate-card" style="display:none;">
+            <span class="gate-badge">🔒 Member Only Section</span>
+            <h2>Full Lectures ကြည့်ရှုရန် Member ဝင်ရန် လိုအပ်ပါသည်</h2>
+            <p id="gate-reason">Overview ကို အခမဲ့ ကြည့်ရှုနိုင်ပြီး Full Lectures ကိုတော့ KBZPay / CB Pay ဖြင့် သင်တန်းကြေး ပေးသွင်းပြီး Approved ဖြစ်သော Member များသာ ကြည့်ရှုနိုင်ပါသည်။</p>
+
+            <div class="payment-box">
+                <strong>💳 KBZPay / CB Pay ငွေလွှဲပြီး Screenshot ပို့ရန် အဆင့်များ</strong>
+                <ul>
+                    <li>KBZPay သို့မဟုတ် CB Pay မှ သင်တန်းကြေး လွှဲပါ (လိုအပ်ပါက Payment Page ထဲက QR ကို ကြည့်ပါ)။</li>
+                    <li>ငွေလွှဲပြေစာ Screenshot နှင့် သင့် Account Email / Phone ကို အောက်ပါ Link မှတစ်ဆင့် ပို့ပါ။</li>
+                    <li>Admin မှ Google Sheet ထဲတွင် <strong>Approved</strong> ပြောင်းပေးပြီးနောက် ပြန်လည် Log In ဝင်ပါ။</li>
+                </ul>
+            </div>
+
+            <div class="action-row">
+                <a href="../../payment-login.html" class="btn btn-navy">🔐 Log In / QR ကြည့်ရန်</a>
+                <!-- သင့် Telegram / Messenger / Google Form Link များကို အစားထိုးပါ -->
+                <a href="https://t.me/contact/1798021379:DdtjWAb9UVdKlpG9" target="_blank" rel="noopener" class="btn btn-telegram">✈️ Telegram မှ Screenshot ပို့ရန်</a>
+                <a href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener" class="btn btn-messenger">💬 Messenger မှ ပို့ရန်</a>
+                <a href="../overview/index.html" class="btn btn-outline">📌 Overview သို့ သွားရန်</a>
+            </div>
+        </div>
+
+        <!-- Approved Member များအတွက် Video List -->
+        <div id="lectures-container"></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        const rawAuth = localStorage.getItem("phys101_auth");
+        let authData = null;
+        try { authData = JSON.parse(rawAuth || "null"); } catch { authData = null; }
+
+        const isApprovedMember = !!(
+            authData &&
+            authData.user &&
+            String(authData.user.status || "").toLowerCase() === "approved" &&
+            Array.isArray(authData.lectures) &&
+            authData.lectures.length > 0
+        );
+
+        const labelEl = document.getElementById("student-label");
+        const logoutBtn = document.getElementById("logout-btn");
+        const gateEl = document.getElementById("member-gate");
+        const lecturesEl = document.getElementById("lectures-container");
+
+        if (!isApprovedMember) {
+            labelEl.textContent = "🔒 Guest / Pending — Member Only";
+            gateEl.style.display = "block";
+            if (authData && authData.user && authData.user.status) {
+                document.getElementById("gate-reason").textContent =
+                    `လက်ရှိ Account Status: ${authData.user.status}။ Full Lectures ဖွင့်ရန် KBZPay / CB Pay ငွေလွှဲပြေစာ Screenshot ပို့ပြီး Admin Approval ရယူပါ။`;
+            }
+        } else {
+            labelEl.textContent = `✅ Member: ${authData.user.name} (${authData.user.email})`;
+            logoutBtn.style.display = "inline-block";
+        }
+
+        const players = {};
+
+        function onYouTubeIframeAPIReady() {
+            if (!isApprovedMember) return;
+
+            authData.lectures.forEach((lec, idx) => {
+                const playerId = "yt-player-" + idx;
+                const wrapperId = "wrap-" + idx;
+
+                const card = document.createElement("div");
+                card.className = "video-card";
+                card.innerHTML = `
+                    <div class="protected-player" id="${wrapperId}">
+                        <div id="${playerId}"></div>
+                        <div class="click-shield" onclick="togglePlay(${idx})"></div>
+                        <div class="watermark">${authData.user.name} • ${authData.user.phone || authData.user.email}</div>
+                    </div>
+                    <div class="custom-controls">
+                        <button class="ctrl-btn" onclick="togglePlay(${idx})">⏯ Play / Pause</button>
+                        <button class="ctrl-btn" onclick="seekBack(${idx})">⏪ -10s</button>
+                        <button class="ctrl-btn" onclick="seekForward(${idx})">⏩ +10s</button>
+                        <button class="ctrl-btn" style="margin-left:auto;" onclick="goFull('${wrapperId}')">⛶ Fullscreen</button>
+                    </div>
+                    <div class="video-info">
+                        <span class="lecture-badge">${lec.badge || "Lecture"}</span>
+                        <h2>${lec.title || ""}</h2>
+                        <p>${lec.desc || ""}</p>
+                    </div>
+                `;
+                lecturesEl.appendChild(card);
+
+                players[idx] = new YT.Player(playerId, {
+                    videoId: lec.videoId,
+                    playerVars: {
+                        controls: 0,
+                        disablekb: 1,
+                        modestbranding: 1,
+                        rel: 0,
+                        fs: 0,
+                        iv_load_policy: 3
+                    }
+                });
+            });
+        }
+
+        function togglePlay(idx) {
+            const p = players[idx];
+            if (!p || !p.getPlayerState) return;
+            if (p.getPlayerState() === YT.PlayerState.PLAYING) p.pauseVideo();
+            else p.playVideo();
+        }
+
+        function seekBack(idx) {
+            const p = players[idx];
+            if (p && p.getCurrentTime) p.seekTo(Math.max(0, p.getCurrentTime() - 10), true);
+        }
+
+        function seekForward(idx) {
+            const p = players[idx];
+            if (p && p.getCurrentTime) p.seekTo(p.getCurrentTime() + 10, true);
+        }
+
+        function goFull(wrapperId) {
+            const el = document.getElementById(wrapperId);
+            if (el.requestFullscreen) el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        }
+
+        function logout() {
+            localStorage.removeItem("phys101_auth");
+            window.location.href = "../../index.html";
+        }
+    </script>
+</body>
+</html>
