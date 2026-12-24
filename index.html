@@ -52,25 +52,6 @@
             pointer-events: none;
             z-index: 0;
         }
-        <!-- Dynamic ECG Monitor Overlay -->
-<div class="hero-ecg-wrap" aria-hidden="true">
-    <svg class="hero-ecg-svg" viewBox="0 0 800 160" preserveAspectRatio="none">
-        <defs>
-            <linearGradient id="ecgGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-                <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.7"/>
-                <stop offset="75%" stop-color="#f7d97a" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
-            </linearGradient>
-        </defs>
-        <!-- နောက်ခံ မှိန်မှိန် ECG လိုင်း -->
-        <path class="ecg-base"
-              d="M0,90 L130,90 L145,78 L160,90 L185,90 L195,105 L210,25 L228,132 L242,90 L270,90 L290,72 L310,90 L430,90 L445,78 L460,90 L485,90 L495,105 L510,25 L528,132 L542,90 L570,90 L590,72 L610,90 L800,90"/>
-        <!-- အပေါ်က ပြေးနေမယ့် glowing ECG လိုင်း -->
-        <path class="ecg-sweep"
-              d="M0,90 L130,90 L145,78 L160,90 L185,90 L195,105 L210,25 L228,132 L242,90 L270,90 L290,72 L310,90 L430,90 L445,78 L460,90 L485,90 L495,105 L510,25 L528,132 L542,90 L570,90 L590,72 L610,90 L800,90"/>
-    </svg>
-</div>
 
         @media (max-width: 768px) {
             .hero-bg-photo {
@@ -373,91 +354,13 @@
             font-size: 0.88rem;
         }
         footer strong { color: var(--gold-bright); }
-    </style> /* ===== Dynamic ECG Monitor ===== */
-.hero-ecg-wrap {
-    position: absolute;
-    left: 0;
-    top: 34%;
-    width: 60%;
-    height: 120px;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.72;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-}
-.hero-ecg-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-.ecg-base {
-    fill: none;
-    stroke: rgba(56, 189, 248, 0.22);
-    stroke-width: 2;
-}
-.ecg-sweep {
-    fill: none;
-    stroke: url(#ecgGlow);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 280 950;
-    stroke-dashoffset: 1230;
-    filter: drop-shadow(0 0 8px rgba(247, 217, 122, 0.85));
-    animation: ecgPulse 3.4s linear infinite;
-}
-
-@keyframes ecgPulse {
-    from { stroke-dashoffset: 1230; }
-    to   { stroke-dashoffset: 0; }
-}
-
-@media (max-width: 768px) {
-    .hero-ecg-wrap {
-        width: 85%;
-        top: 38%;
-        height: 90px;
-        opacity: 0.55;
-    }
-}
-    /* ===== Dynamic Gold Wave ===== */
-.hero-wave {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 76px;
-    z-index: 2;
-    overflow: hidden;
-}
-.wave-layer-back {
-    animation: waveFlow 14s linear infinite;
-}
-.wave-layer-front {
-    animation: waveFlow 9s linear infinite reverse;
-    filter: drop-shadow(0 0 6px rgba(247, 217, 122, 0.55));
-}
-
-@keyframes waveFlow {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-1440px); }
-}
-
-/* Battery/Motion sensitive device တွေအတွက် */
-@media (prefers-reduced-motion: reduce) {
-    .ecg-sweep,
-    .wave-layer-back,
-    .wave-layer-front {
-        animation: none;
-    }
-}
+    </style>
 </head>
 <body>
 
     <header class="hero">
         <img
-            src="assets/3D68B35D-EAAD-421B-818B-3982FDFB6B34.jpeg"
+            src="assets/physiology-bg.jpg"
             alt=""
             aria-hidden="true"
             class="hero-bg-photo"
@@ -467,7 +370,7 @@
         <div class="brand-container">
             <div class="brand-logo-wrap">
                 <img
-                    src="assets/photo-output.png"
+                    src="assets/logo.png"
                     alt="PHYSIOLOGY101 Logo"
                     class="brand-logo"
                     onerror="this.outerHTML='<span style=&quot;color:#f7d97a;font-weight:900;font-size:1.25rem;&quot;>P1</span>';"
@@ -494,30 +397,11 @@
             </div>
         </div>
 
-       <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <linearGradient id="goldWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
-            <stop offset="50%" stop-color="#fff2bf" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#d4af37" stop-opacity="0.45"/>
-        </linearGradient>
-    </defs>
-
-    <!-- နောက်ခံ ရွှေရောင်ဖျော့ လှိုင်း (နှေးနှေးလေး ရွေ့နေမယ်) -->
-    <g class="wave-layer-back">
-        <path d="M0,64 C240,110 480,18 720,64 C960,110 1200,18 1440,64 C1680,110 1920,18 2160,64 C2400,110 2640,18 2880,64 L2880,120 L0,120 Z"
-              fill="rgba(212,175,55,0.22)"/>
-    </g>
-
-    <!-- အပေါ် ရွှေရောင်မျဉ်း လှိုင်း (နည်းနည်းပိုမြန်ပြီး တောက်ပနေမယ်) -->
-    <g class="wave-layer-front">
-        <path d="M0,68 C180,28 540,108 720,68 C900,28 1260,108 1440,68 C1620,28 1980,108 2160,68 C2340,28 2700,108 2880,68"
-              fill="none" stroke="url(#goldWaveGrad)" stroke-width="2.8"/>
-    </g>
-
-    <!-- အောက်ခြေ အဖြူရောင် (page background) အနားသတ် -->
-    <path d="M0,84 C320,30 640,118 960,72 C1180,40 1320,66 1440,86 L1440,120 L0,120 Z" fill="#f4f6fa"/>
-</svg>
+        <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68 L1440,120 L0,120 Z" fill="rgba(212,175,55,0.28)"/>
+            <path d="M0,64 C240,120 480,10 720,58 C960,106 1200,20 1440,68" fill="none" stroke="#f7d97a" stroke-width="2.5"/>
+            <path d="M0,84 C320,30 640,118 960,72 C1180,40 1320,66 1440,86 L1440,120 L0,120 Z" fill="#f4f6fa"/>
+        </svg>
     </header>
 
     <main class="container">
