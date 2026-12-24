@@ -66,30 +66,30 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(
-                180deg,
-                rgba(5, 12, 26, 0.42) 0%,
-                rgba(5, 12, 26, 0.16) 52%,
-                rgba(5, 12, 26, 0.72) 100%
+                90deg,
+                rgba(5, 12, 26, 0.72) 0%,
+                rgba(5, 12, 26, 0.45) 50%,
+                rgba(5, 12, 26, 0.25) 100%
             );
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Top-Left Logo Only */
+        /* Top-Left Logo Only (1.5x larger) */
         .brand-container {
             position: relative;
             z-index: 3;
             max-width: 1040px;
-            margin: 0 auto 12px;
+            margin: 0 auto 8px;
             display: flex;
             align-items: center;
         }
         .brand-logo-wrap {
-            width: 58px;
-            height: 58px;
+            width: 88px;
+            height: 88px;
             border-radius: 50%;
-            border: 2px solid var(--gold-bright);
-            box-shadow: 0 0 18px rgba(247, 217, 122, 0.42);
+            border: 2.5px solid var(--gold-bright);
+            box-shadow: 0 0 22px rgba(247, 217, 122, 0.48);
             background: #0c3b4c;
             overflow: hidden;
             display: grid;
@@ -107,7 +107,7 @@
             position: relative;
             z-index: 3;
             max-width: 820px;
-            margin: 0 auto;
+            margin: -18px auto 0;
             text-align: center;
         }
         .hero h1 {
@@ -294,7 +294,7 @@
             display: flex;
             flex-direction: column;
         }
-        .module-card.coming { border-top-color: #cbd5e1; opacity: 0.95; }
+        .module-card.coming { border-top-color: #cbd5e1; opacity: 0.96; }
         .card-top {
             display: flex;
             justify-content: space-between;
@@ -302,16 +302,21 @@
             margin-bottom: 12px;
         }
         .organ-art {
-            width: 118px;
-            height: 88px;
-            border-radius: 12px;
-            background: #f8fafc;
-            border: 1px solid #eef2f7;
+            width: 124px;
+            height: 96px;
+            border-radius: 14px;
+            background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f3f6fb 75%, #e8eef6 100%);
+            border: 1px solid #e6ecf4;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 18px rgba(12, 31, 61, 0.07);
             display: grid;
             place-items: center;
             padding: 6px;
         }
-        .organ-art svg { width: 100%; height: 100%; }
+        .organ-art svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.16));
+        }
         .status-pill {
             font-size: 0.78rem;
             font-weight: 700;
@@ -355,7 +360,7 @@
 
     <header class="hero">
         <img
-            src="assets/3D68B35D-EAAD-421B-818B-3982FDFB6B34.jpeg"
+            src="assets/physiology-bg.jpg"
             alt=""
             aria-hidden="true"
             class="hero-bg-photo"
@@ -365,10 +370,10 @@
         <div class="brand-container">
             <div class="brand-logo-wrap">
                 <img
-                    src="assets/photo-output.png"
+                    src="assets/logo.png"
                     alt="PHYSIOLOGY101 Logo"
                     class="brand-logo"
-                    onerror="this.outerHTML='<span style=&quot;color:#f7d97a;font-weight:900;font-size:1rem;&quot;>P1</span>';"
+                    onerror="this.outerHTML='<span style=&quot;color:#f7d97a;font-weight:900;font-size:1.25rem;&quot;>P1</span>';"
                 >
             </div>
         </div>
@@ -432,83 +437,15 @@
         </div>
 
         <div class="grid">
-            <!-- Respiratory Module -->
+            <!-- Respiratory 3D Color Module -->
             <div class="module-card">
                 <div class="card-top">
                     <div class="organ-art" aria-hidden="true">
-                        <svg viewBox="0 0 120 90" fill="none">
-                            <rect x="55" y="6" width="10" height="24" rx="4" fill="#d9a79c" stroke="#6d4c41" stroke-width="2"/>
-                            <path d="M60 28 L44 38 M60 28 L76 38" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M53 32 C30 33 17 50 18 71 C19 81 30 84 44 80 C52 77 56 68 56 54 Z" fill="#f3a89b" stroke="#8b4a42" stroke-width="2.2"/>
-                            <path d="M67 32 C90 33 103 50 102 71 C101 81 90 84 76 80 C68 77 64 68 64 54 Z" fill="#f3a89b" stroke="#8b4a42" stroke-width="2.2"/>
-                            <path d="M44 43 L34 62 M44 52 L48 70 M76 43 L86 62 M76 52 L72 70" stroke="#c96e62" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <span class="status-pill pill-live">Available Now</span>
-                </div>
-                <h3>Respiratory Physiology</h3>
-                <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ ခြုံငုံသုံးသပ်ချက်များနှင့် Mechanics of Breathing အပါအဝင် အသေးစိတ် သင်ခန်းစာများ။</p>
-                <div class="card-links">
-                    <a href="respiratory/overview/index.html" class="card-btn card-btn-primary">Respiratory Overview</a>
-                    <a href="respiratory/full-lectures/index.html" class="card-btn card-btn-gold">Full Lectures</a>
-                </div>
-            </div>
-
-            <!-- Cardiovascular Module -->
-            <div class="module-card coming">
-                <div class="card-top">
-                    <div class="organ-art" aria-hidden="true">
-                        <svg viewBox="0 0 120 90" fill="none">
-                            <path d="M48 16 H56 V32 H48 Z" fill="#4b79b8" stroke="#28436b" stroke-width="2"/>
-                            <path d="M64 12 H74 V33 H64 Z" fill="#d9534f" stroke="#7d2522" stroke-width="2"/>
-                            <path d="M61 32 C42 29 31 44 35 61 C39 74 54 81 62 84 C73 80 86 70 87 54 C88 39 76 31 61 32 Z" fill="#e56b67" stroke="#7d2522" stroke-width="2.2"/>
-                            <path d="M61 35 V81" stroke="#9e322e" stroke-width="2"/>
-                            <path d="M10 56 H32 L38 45 L44 68 L50 56 H110" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
-                        </svg>
-                    </div>
-                    <span class="status-pill pill-soon">Coming Soon</span>
-                </div>
-                <h3>Cardiovascular Physiology</h3>
-                <p>နှလုံးနှင့် သွေးလည်ပတ်မှု စနစ်ဆိုင်ရာ အခြေခံ သဘောတရားများနှင့် ECG နိဒါန်း သင်ခန်းစာများ။</p>
-                <div class="card-links">
-                    <span class="card-btn card-btn-disabled">မကြာမီ လာမည်</span>
-                </div>
-            </div>
-
-            <!-- Renal Module -->
-            <div class="module-card coming">
-                <div class="card-top">
-                    <div class="organ-art" aria-hidden="true">
-                        <svg viewBox="0 0 120 90" fill="none">
-                            <path d="M56 10 V36 M64 10 V36" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M58 46 V82 M63 46 V82" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
-                            <path d="M46 24 C27 24 18 39 20 58 C22 72 34 78 46 74 C53 71 54 61 48 54 C44 49 47 42 53 38 Z" fill="#d97b6c" stroke="#7c362c" stroke-width="2.2"/>
-                            <path d="M74 24 C93 24 102 39 100 58 C98 72 86 78 74 74 C67 71 66 61 72 54 C76 49 73 42 67 38 Z" fill="#d97b6c" stroke="#7c362c" stroke-width="2.2"/>
-                        </svg>
-                    </div>
-                    <span class="status-pill pill-soon">Coming Soon</span>
-                </div>
-                <h3>Renal Physiology</h3>
-                <p>ကျောက်ကပ်၏ လုပ်ငန်းဆောင်တာများ၊ GFR နှင့် Fluid-Electrolyte Balance ဆိုင်ရာ သင်ခန်းစာများ။</p>
-                <div class="card-links">
-                    <span class="card-btn card-btn-disabled">မကြာမီ လာမည်</span>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <p>© 2026 <strong>PHYSIOLOGY101</strong> — Concept-Based Medical Physiology Learning Hub</p>
-    </footer>
-
-    <script>
-        function toggleOverviewHub() {
-            const hub = document.getElementById("overviewHub");
-            hub.classList.toggle("open");
-            if (hub.classList.contains("open")) {
-                hub.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-        }
-    </script>
-</body>
-</html>
+                        <svg viewBox="0 0 130 100" fill="none">
+                            <defs>
+                                <linearGradient id="tracheaGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#e5c1b8"/>
+                                    <stop offset="50%" stop-color="#fff0ec"/>
+                                    <stop offset="100%" stop-color="#b88479"/>
+                                </linearGradient>
+                                <radialGradient id="lungLeftGrad" cx="35%" cy
