@@ -30,7 +30,7 @@
         .hero {
             position: relative;
             background:
-                radial-gradient(circle at 78% 35%, rgba(247, 217, 122, 0.14), transparent 45%),
+                radial-gradient(circle at 76% 35%, rgba(247, 217, 122, 0.14), transparent 46%),
                 linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 56%, var(--navy-light) 100%);
             color: #fff;
             padding: 18px 18px 104px;
@@ -40,24 +40,24 @@
         .hero-bg-photo {
             position: absolute;
             top: 0;
-            right: -6%;
-            width: 68%;
+            right: -4%;
+            width: 72%;
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
-            opacity: 0.46;
-            filter: saturate(1.25) contrast(1.12) brightness(1.06);
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 28%, #000 62%, rgba(0,0,0,0.2) 100%);
-            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 28%, #000 62%, rgba(0,0,0,0.2) 100%);
+            opacity: 0.62;
+            filter: saturate(1.3) contrast(1.14) brightness(1.1);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 22%, #000 58%, rgba(0,0,0,0.35) 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 22%, #000 58%, rgba(0,0,0,0.35) 100%);
             pointer-events: none;
             z-index: 0;
         }
 
         @media (max-width: 768px) {
             .hero-bg-photo {
-                right: -18%;
-                width: 92%;
-                opacity: 0.34;
+                right: -14%;
+                width: 96%;
+                opacity: 0.52;
             }
         }
 
@@ -67,30 +67,29 @@
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(5, 12, 26, 0.55) 0%,
-                rgba(5, 12, 26, 0.28) 55%,
-                rgba(5, 12, 26, 0.78) 100%
+                rgba(5, 12, 26, 0.42) 0%,
+                rgba(5, 12, 26, 0.16) 52%,
+                rgba(5, 12, 26, 0.72) 100%
             );
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Top-Left Logo */
+        /* Top-Left Logo Only */
         .brand-container {
             position: relative;
             z-index: 3;
             max-width: 1040px;
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
             display: flex;
             align-items: center;
-            gap: 12px;
         }
         .brand-logo-wrap {
-            width: 52px;
-            height: 52px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             border: 2px solid var(--gold-bright);
-            box-shadow: 0 0 16px rgba(247, 217, 122, 0.35);
+            box-shadow: 0 0 18px rgba(247, 217, 122, 0.42);
             background: #0c3b4c;
             overflow: hidden;
             display: grid;
@@ -102,14 +101,8 @@
             height: 100%;
             object-fit: cover;
         }
-        .brand-title {
-            color: var(--gold-bright);
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-        }
 
-        /* Centered Hero Content (Shifted Higher) */
+        /* Centered Hero Content */
         .hero-content {
             position: relative;
             z-index: 3;
@@ -123,6 +116,7 @@
             line-height: 1.15;
             letter-spacing: 1px;
             margin-bottom: 6px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
         }
         .hero h1 .gold-text {
             background: linear-gradient(90deg, #fff2bf, var(--gold-bright), var(--gold-main), #fae596);
@@ -147,11 +141,12 @@
         }
 
         .hero-subtitle {
-            color: rgba(255, 255, 255, 0.96);
+            color: rgba(255, 255, 255, 0.97);
             font-size: clamp(0.86rem, 2.3vw, 1.06rem);
             line-height: 1.58;
             max-width: 760px;
             margin: 0 auto 22px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
         }
         .hero-subtitle .line-1,
         .hero-subtitle .line-2 { display: block; }
@@ -173,12 +168,12 @@
             border: none;
             cursor: pointer;
             font-size: 0.96rem;
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38);
         }
         .btn-glass {
-            background: rgba(8, 18, 36, 0.58);
+            background: rgba(8, 18, 36, 0.65);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             text-decoration: none;
             font-weight: 700;
             padding: 12px 22px;
@@ -292,31 +287,31 @@
         .module-card {
             background: var(--card-bg);
             border-radius: 14px;
-            padding: 22px 20px;
+            padding: 20px;
             border: 1px solid #e5e7eb;
             border-top: 4px solid var(--gold-main);
             box-shadow: 0 6px 20px rgba(5, 12, 26, 0.05);
             display: flex;
             flex-direction: column;
         }
-        .module-card.coming { border-top-color: #cbd5e1; opacity: 0.92; }
+        .module-card.coming { border-top-color: #cbd5e1; opacity: 0.95; }
         .card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
+            align-items: flex-start;
+            margin-bottom: 12px;
         }
-        .icon-box {
-            width: 52px;
-            height: 52px;
+        .organ-art {
+            width: 118px;
+            height: 88px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--navy-mid), var(--navy-deep));
-            color: var(--gold-bright);
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
             display: grid;
             place-items: center;
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 6px;
         }
-        .icon-box svg { width: 29px; height: 29px; }
+        .organ-art svg { width: 100%; height: 100%; }
         .status-pill {
             font-size: 0.78rem;
             font-weight: 700;
@@ -325,8 +320,8 @@
         }
         .pill-live { background: #fef3c7; color: #92400e; border: 1px solid rgba(212, 175, 55, 0.4); }
         .pill-soon { background: #f1f5f9; color: #64748b; }
-        .module-card h3 { color: var(--navy-deep); font-size: 1.18rem; margin-bottom: 8px; }
-        .module-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 18px; flex: 1; }
+        .module-card h3 { color: var(--navy-deep); font-size: 1.18rem; margin-bottom: 6px; }
+        .module-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; flex: 1; }
         .card-links { display: flex; gap: 10px; }
         .card-btn {
             flex: 1;
@@ -370,13 +365,12 @@
         <div class="brand-container">
             <div class="brand-logo-wrap">
                 <img
-                    src="assets/photo-output.png"
+                    src="assets/logo.png"
                     alt="PHYSIOLOGY101 Logo"
                     class="brand-logo"
                     onerror="this.outerHTML='<span style=&quot;color:#f7d97a;font-weight:900;font-size:1rem;&quot;>P1</span>';"
                 >
             </div>
-            <div class="brand-title">PHYSIOLOGY101</div>
         </div>
 
         <div class="hero-content">
@@ -438,13 +432,16 @@
         </div>
 
         <div class="grid">
+            <!-- Respiratory Module -->
             <div class="module-card">
                 <div class="card-top">
-                    <div class="icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3v7"/>
-                            <path d="M12 10c-2 0-4 1-5.5 2.5C5 14 4 16.5 4.2 19c.1 1.1 1 2 2.2 2h1.2c1.4 0 2.4-1 2.4-2.4V12"/>
-                            <path d="M12 10c2 0 4 1 5.5 2.5C19 14 20 16.5 19.8 19c-.1 1.1-1 2-2.2 2h-1.2c-1.4 0-2.4-1-2.4-2.4V12"/>
+                    <div class="organ-art" aria-hidden="true">
+                        <svg viewBox="0 0 120 90" fill="none">
+                            <rect x="55" y="6" width="10" height="24" rx="4" fill="#d9a79c" stroke="#6d4c41" stroke-width="2"/>
+                            <path d="M60 28 L44 38 M60 28 L76 38" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M53 32 C30 33 17 50 18 71 C19 81 30 84 44 80 C52 77 56 68 56 54 Z" fill="#f3a89b" stroke="#8b4a42" stroke-width="2.2"/>
+                            <path d="M67 32 C90 33 103 50 102 71 C101 81 90 84 76 80 C68 77 64 68 64 54 Z" fill="#f3a89b" stroke="#8b4a42" stroke-width="2.2"/>
+                            <path d="M44 43 L34 62 M44 52 L48 70 M76 43 L86 62 M76 52 L72 70" stroke="#c96e62" stroke-width="2" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <span class="status-pill pill-live">Available Now</span>
@@ -457,12 +454,16 @@
                 </div>
             </div>
 
+            <!-- Cardiovascular Module -->
             <div class="module-card coming">
                 <div class="card-top">
-                    <div class="icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 20.5s-7-4.5-8.5-9C2.2 7.5 5 4.5 8.5 4.5c1.8 0 3 .9 3.5 2 .5-1.1 1.7-2 3.5-2 3.5 0 6.3 3 5 7-1.5 4.5-8.5 9-8.5 9z"/>
-                            <path d="M6.5 12h2.2l1.3-2.5 2 5 1.3-2.5h2.2"/>
+                    <div class="organ-art" aria-hidden="true">
+                        <svg viewBox="0 0 120 90" fill="none">
+                            <path d="M48 16 H56 V32 H48 Z" fill="#4b79b8" stroke="#28436b" stroke-width="2"/>
+                            <path d="M64 12 H74 V33 H64 Z" fill="#d9534f" stroke="#7d2522" stroke-width="2"/>
+                            <path d="M61 32 C42 29 31 44 35 61 C39 74 54 81 62 84 C73 80 86 70 87 54 C88 39 76 31 61 32 Z" fill="#e56b67" stroke="#7d2522" stroke-width="2.2"/>
+                            <path d="M61 35 V81" stroke="#9e322e" stroke-width="2"/>
+                            <path d="M10 56 H32 L38 45 L44 68 L50 56 H110" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
                         </svg>
                     </div>
                     <span class="status-pill pill-soon">Coming Soon</span>
@@ -474,14 +475,15 @@
                 </div>
             </div>
 
+            <!-- Renal Module -->
             <div class="module-card coming">
                 <div class="card-top">
-                    <div class="icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M8.5 5C5.8 5 4 7.4 4 10.5c0 3 1.8 5.5 4.2 5.5 1.1 0 2-.6 2.3-1.6.3-1-.2-1.8-.8-2.4-.5-.5-.5-1.5 0-2 .6-.6 1.1-1.4.8-2.4C10.2 6.1 9.5 5 8.5 5z"/>
-                            <path d="M15.5 5c2.7 0 4.5 2.4 4.5 5.5 0 3-1.8 5.5-4.2 5.5-1.1 0-2-.6-2.3-1.6-.3-1 .2-1.8.8-2.4.5-.5.5-1.5 0-2-.6-.6-1.1-1.4-.8-2.4.3-1.5 1-2.6 2-2.6z"/>
-                            <path d="M10.2 13.5v6"/>
-                            <path d="M13.8 13.5v6"/>
+                    <div class="organ-art" aria-hidden="true">
+                        <svg viewBox="0 0 120 90" fill="none">
+                            <path d="M56 10 V36 M64 10 V36" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M58 46 V82 M63 46 V82" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M46 24 C27 24 18 39 20 58 C22 72 34 78 46 74 C53 71 54 61 48 54 C44 49 47 42 53 38 Z" fill="#d97b6c" stroke="#7c362c" stroke-width="2.2"/>
+                            <path d="M74 24 C93 24 102 39 100 58 C98 72 86 78 74 74 C67 71 66 61 72 54 C76 49 73 42 67 38 Z" fill="#d97b6c" stroke="#7c362c" stroke-width="2.2"/>
                         </svg>
                     </div>
                     <span class="status-pill pill-soon">Coming Soon</span>
