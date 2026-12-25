@@ -1,552 +1,314 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Respiratory Full Lectures | PHYSIOLOGY101</title>
-    <style>
-        :root {
-            --navy-deep: #060f20;
-            --navy-mid: #0e2445;
-            --navy-light: #193a6b;
-            --gold-bright: #f7d97a;
-            --gold-main: #d4af37;
-            --bg-page: #f4f6fa;
-            --card-bg: #ffffff;
-            --text-dark: #111827;
-            --text-muted: #526074;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respiratory Full Lectures | PHYSIOLOGY101</title>
+  <style>
+    :root {
+      --navy-deep: #060f20;
+      --navy-mid: #0e2445;
+      --navy-light: #193a6b;
+      --gold-bright: #f7d97a;
+      --gold-main: #d4af37;
+      --bg-page: #f4f6fa;
+      --card-bg: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #526074;
+      --ok-bg: #e8f7ee;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
 
-        body {
-            font-family: 'Pyidaungsu', system-ui, -apple-system, sans-serif;
-            background: var(--bg-page);
-            color: var(--text-dark);
-            line-height: 1.65;
-        }
+    header {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      color: #fff;
+      padding: 20px;
+      border-bottom: 3px solid var(--gold-main);
+    }
+    header .wrap { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header h1 { font-size: 1.25rem; color: var(--gold-bright); }
+    header a { color: #fff; text-decoration: none; font-size: 0.9rem; opacity: 0.9; }
 
-        /* Header */
-        .top-header {
-            background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid), var(--navy-light));
-            color: #fff;
-            padding: 26px 20px 32px;
-            border-bottom: 3px solid var(--gold-main);
-        }
-        .header-inner {
-            max-width: 980px;
-            margin: 0 auto;
-        }
-        .back-link {
-            display: inline-block;
-            color: var(--gold-bright);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        .top-header h1 {
-            font-size: clamp(1.45rem, 3.8vw, 2.1rem);
-            color: #fff;
-        }
-        .top-header p {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px 48px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(6, 15, 32, 0.08);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--navy-mid); margin-bottom: 10px; }
+    .muted { color: var(--text-muted); font-size: 0.95rem; }
 
-        .container {
-            max-width: 980px;
-            margin: 26px auto 54px;
-            padding: 0 16px;
-        }
+    .pay-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .pay-item {
+      border: 1px solid #d9e2ec;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .pay-item strong { display: block; color: var(--navy-deep); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
-        /* Gate Box */
-        .gate-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 26px 22px;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--gold-main);
-            box-shadow: 0 12px 30px rgba(6, 15, 32, 0.08);
-        }
-        .gate-badge {
-            display: inline-block;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            font-size: 0.8rem;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-        }
-        .gate-card h2 {
-            color: var(--navy-deep);
-            font-size: 1.35rem;
-            margin-bottom: 6px;
-        }
-        .gate-card > p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            margin-bottom: 18px;
-        }
+    button, .link-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold-main); color: var(--navy-deep); }
+    .btn-navy { background: var(--navy-mid); color: #fff; }
+    .btn-ghost { background: #e5e7eb; color: var(--text-dark); }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 0.96rem;
-            outline: none;
-        }
-        input:focus {
-            border-color: var(--navy-mid);
-            box-shadow: 0 0 0 3px rgba(14, 36, 69, 0.12);
-        }
+    .form-grid { display: grid; gap: 12px; margin-top: 12px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 1rem;
+    }
 
-        .btn-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-decoration: none;
-            border: none;
-            border-radius: 10px;
-            padding: 11px 18px;
-            font-size: 0.92rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.15s ease;
-        }
-        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-        .btn-navy {
-            background: var(--navy-mid);
-            color: #fff;
-        }
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
-            color: var(--navy-deep);
-        }
-        .btn-telegram {
-            background: #0088cc;
-            color: #fff;
-        }
-        .btn-messenger {
-            background: #006aff;
-            color: #fff;
-        }
+    .status-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      display: none;
+    }
+    .status-ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .status-warn { display: block; background: var(--warn-bg); color: var(--warn-text); }
 
-        .status-msg {
-            margin-top: 12px;
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            display: none;
-        }
-        .status-err { background: #fee2e2; color: #991b1b; display: block; }
-        .status-warn { background: #fef3c7; color: #92400e; display: block; }
-        .status-ok { background: #dcfce7; color: #166534; display: block; }
-
-        /* Payment Box (No QR, KBZPay + CB Pay Cards) */
-        .payment-box {
-            margin-top: 22px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-left: 4px solid var(--gold-main);
-            border-radius: 12px;
-            padding: 16px;
-        }
-        .payment-box > strong {
-            color: var(--navy-deep);
-            font-size: 1rem;
-        }
-        .wallet-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-            gap: 12px;
-            margin: 12px 0 14px;
-        }
-        .wallet-card {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .wallet-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .wallet-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-        .wallet-title {
-            font-weight: 800;
-            color: var(--navy-deep);
-            font-size: 0.98rem;
-            line-height: 1.2;
-        }
-        .wallet-sub {
-            font-size: 0.8rem;
-            color: #64748b;
-        }
-        .wallet-phone {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 1.03rem;
-            font-weight: 800;
-            color: #111827;
-            letter-spacing: 0.4px;
-        }
-        .wallet-name {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--navy-mid);
-        }
-        .copy-btn {
-            align-self: flex-start;
-            background: #eef2ff;
-            color: var(--navy-mid);
-            border: 1px solid #c7d2fe;
-            border-radius: 7px;
-            padding: 5px 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .copy-btn:hover { background: #e0e7ff; }
-        .payment-box ul {
-            margin-left: 18px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .payment-box li { margin-bottom: 5px; }
-
-        /* Member Content */
-        #memberContent { display: none; }
-        .member-bar {
-            background: var(--navy-deep);
-            color: #fff;
-            border: 1px solid rgba(247, 217, 122, 0.45);
-            border-radius: 14px;
-            padding: 14px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .member-bar strong { color: var(--gold-bright); }
-        .logout-btn {
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 8px;
-            padding: 7px 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .lecture-card {
-            background: var(--card-bg);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 18px;
-            border: 1px solid #e2e8f0;
-            border-top: 3px solid var(--gold-main);
-            box-shadow: 0 6px 18px rgba(6, 15, 32, 0.05);
-        }
-        .lecture-card h3 {
-            color: var(--navy-deep);
-            margin-bottom: 12px;
-            font-size: 1.12rem;
-        }
-        .video-wrap {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 10px;
-            background: #000;
-        }
-        .video-wrap iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: 0;
-        }
-        .shield-top {
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 62px;
-            z-index: 5;
-            background: transparent;
-        }
-        .watermark {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            z-index: 6;
-            background: rgba(6, 15, 32, 0.65);
-            color: var(--gold-bright);
-            border: 1px solid rgba(247, 217, 122, 0.4);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            pointer-events: none;
-        }
-    </style>
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 12px;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .watermark {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(6, 15, 32, 0.65);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Respiratory Full Lectures | PHYSIOLOGY101</h1>
+      <a href="../../index.html">← Home</a>
+    </div>
+  </header>
 
-    <header class="top-header">
-        <div class="header-inner">
-            <a href="../index.html" class="back-link">← Respiratory Module သို့ ပြန်သွားရန်</a>
-            <h1>Respiratory Physiology — Full Lectures</h1>
-            <p>Member Only သင်ခန်းစာများ (Dynamic Student Watermark &amp; Protected Player)</p>
+  <main>
+    <section class="card" id="gateCard">
+      <h2>Module Access Login & Payment Verification</h2>
+      <p class="muted">
+        <strong>RESP</strong> module ကို ကြည့်ရှုရန် Supabase account ဖြင့် ဝင်ရောက်ပါ။ Access မရသေးပါက
+        <strong>09787061440</strong> (KPay / CB Pay) သို့ ငွေလွှဲပြီး screenshot ကို Telegram, Viber သို့မဟုတ် Facebook Messenger သို့ ပို့ပေးပါ။
+      </p>
+
+      <div class="pay-box">
+        <div class="pay-item">
+          <strong>KPay / CB Pay Number</strong>
+          <span>09787061440</span>
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" onclick="copyNumber('09787061440', this)">Copy Number</button>
+          </div>
         </div>
-    </header>
+        <div class="pay-item">
+          <strong>Send Payment Screenshot</strong>
+          <div class="btn-row">
+            <a class="link-btn btn-navy" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+            <a class="link-btn btn-navy" href="viber://chat?number=%2B959787061440">Viber</a>
+            <a class="link-btn btn-navy" href="https://m.me/" target="_blank" rel="noopener">Messenger</a>
+          </div>
+        </div>
+      </div>
 
-    <main class="container">
-        <!-- Login / Register Gate -->
-        <section id="gateSection" class="gate-card">
-            <span class="gate-badge">MEMBER ONLY ACCESS</span>
-            <h2>Account ဖြင့် ဝင်ရောက်ပါ</h2>
-            <p>Approved ဖြစ်ပြီးသား Member များ Email/Phone နှင့် Password ရိုက်ထည့်၍ ဝင်နိုင်ပါသည်။ Account မရှိသေးပါက Register လုပ်ပြီး ငွေလွှဲပြေစာ ပို့ပါ။</p>
+      <form class="form-grid" id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email (e.g. teinhlyun@gmail.com)" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <div class="btn-row">
+          <button type="submit" class="btn-gold">Sign In & Check Access</button>
+          <button type="button" class="btn-ghost" id="signUpBtn">Create Account (PENDING)</button>
+        </div>
+      </form>
 
-            <div class="form-row">
-                <input type="text" id="authAccount" placeholder="Email သို့မဟုတ် Phone Number">
-                <input type="password" id="authPassword" placeholder="Password">
-            </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
 
-            <div class="btn-row">
-                <button type="button" class="btn btn-navy" onclick="handleAuth('login')">🔐 Log In</button>
-                <button type="button" class="btn btn-gold" onclick="handleAuth('register')">📝 Register Account</button>
-            </div>
+    <section class="card hidden" id="lecturesSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2>Mechanics of Breathing — Full Lecture</h2>
+        <button type="button" class="btn-ghost" id="logoutBtn">Sign Out</button>
+      </div>
+      <div class="video-wrap">
+        <div class="watermark" id="wm1">PHYSIOLOGY101</div>
+        <iframe
+          id="lectureFrame"
+          src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1?rel=0&modestbranding=1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  </main>
 
-            <div id="statusMsg" class="status-msg"></div>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-            <!-- Payment Box (No QR) -->
-            <div class="payment-box">
-                <strong>💳 KBZPay / CB Pay ငွေလွှဲပြီး Screenshot ပို့ရန်</strong>
+    const SUPABASE_URL = "https://nolgfzuejvfvswymcfha.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KlrWQmnBknBnmh7A6Nz6VA_-vrXJBxf";
+    const MODULE_CODE = "RESP";
+    const SESSION_KEY = "phys101_resp_member";
 
-                <div class="wallet-grid">
-                    <!-- KBZPay -->
-                    <div class="wallet-card">
-                        <div class="wallet-head">
-                            <div class="wallet-logo" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
-                                    <rect width="32" height="32" rx="8" fill="#0066cc"/>
-                                    <path d="M9 8h4v6.5L19.5 8H24l-7.2 7.2L24.5 24h-4.7l-6.8-7.4V24H9V8z" fill="#ffffff"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="wallet-title">KBZPay</div>
-                                <div class="wallet-sub">Mobile Wallet</div>
-                            </div>
-                        </div>
-                        <div class="wallet-phone">09787061440</div>
-                        <div class="wallet-name">Tein Hlyun Min</div>
-                        <button type="button" class="copy-btn" onclick="copyNumber('09787061440', this)">📋 Copy Number</button>
-                    </div>
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-                    <!-- CB Pay -->
-                    <div class="wallet-card">
-                        <div class="wallet-head">
-                            <div class="wallet-logo" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
-                                    <rect width="32" height="32" rx="8" fill="#f5b800"/>
-                                    <circle cx="16" cy="16" r="9.5" stroke="#0f2042" stroke-width="2.4"/>
-                                    <path d="M19.8 12.4A5.2 5.2 0 1 0 19.8 19.6" stroke="#0f2042" stroke-width="2.4" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="wallet-title">CB Pay</div>
-                                <div class="wallet-sub">Mobile Wallet</div>
-                            </div>
-                        </div>
-                        <div class="wallet-phone">09787061440</div>
-                        <div class="wallet-name">Tein Hlyun Min</div>
-                        <button type="button" class="copy-btn" onclick="copyNumber('09787061440', this)">📋 Copy Number</button>
-                    </div>
-                </div>
+    const gateCard = document.getElementById("gateCard");
+    const lecturesSection = document.getElementById("lecturesSection");
+    const loginForm = document.getElementById("loginForm");
+    const signUpBtn = document.getElementById("signUpBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const wm1 = document.getElementById("wm1");
 
-                <ul>
-                    <li>အထက်ပါ KBZPay သို့မဟုတ် CB Pay နံပါတ်သို့ သင်တန်းကြေး လွှဲပါ။</li>
-                    <li>ငွေလွှဲပြေစာ Screenshot နှင့် သင့် Account Email / Phone ကို Telegram သို့မဟုတ် Messenger မှ ပို့ပါ။</li>
-                    <li>Admin မှ <strong>Approved</strong> ပြောင်းပေးပြီးနောက် ပြန်လည် Log In ဝင်ပါ။</li>
-                </ul>
-
-                <div class="btn-row" style="margin-top: 12px;">
-                    <a href="https://t.me/physiology101admincontact" target="_blank" rel="noopener" class="btn btn-telegram">✈️ Telegram မှ Screenshot ပို့ရန်</a>
-                    <a href="https://www.facebook.com/profile.php?id=100084226247380"_blank" rel="noopener" class="btn btn-messenger">💬 Messenger မှ ပို့ရန်</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Protected Member Lectures -->
-        <section id="memberContent">
-            <div class="member-bar">
-                <div>Member: <strong id="memberLabel">Student</strong></div>
-                <button type="button" class="logout-btn" onclick="logoutMember()">Log Out</button>
-            </div>
-
-            <div class="lecture-card">
-                <h3>Lecture 1: Mechanics of Breathing</h3>
-                <div class="video-wrap">
-                    <div class="shield-top"></div>
-                    <div class="watermark" id="wm1">PHYSIOLOGY101</div>
-                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1?rel=0&modestbranding=1" allowfullscreen></iframe>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        [https://nolgfzuejvfvswymcfha.supabase.co](https://nolgfzuejvfvswymcfha.supabase.co)
-         sb_publishable_KlrWQmnBknBnmh7A6Nz6VA_-vrXJBxf
-        const SESSION_KEY = "phys101_resp_member";
-
-        function setStatus(type, text) {
-            const el = document.getElementById("statusMsg");
-            el.className = "status-msg " + (type === "ok" ? "status-ok" : type === "warn" ? "status-warn" : "status-err");
-            el.textContent = text;
-        }
-
-        function copyNumber(num, btn) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(num).then(() => {
-                    const old = btn.textContent;
-                    btn.textContent = "✅ Copied";
-                    setTimeout(() => { btn.textContent = old; }, 1600);
-                });
-            }
-        }
-        <script type="module">
-  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-  const SUPABASE_URL = "https://nolgfzuejvfvswymcfha.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY"; // sb_publishable_...
-  const MODULE_CODE = "RESP";
-  const SESSION_KEY = "phys101_resp_member";
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-  window.phys101Login = async function (email, password) {
-    const cleanEmail = (email || "").trim().toLowerCase();
-    if (!cleanEmail || !password) {
-      setStatus("warn", "Email နဲ့ Password ထည့်ပါ။");
-      return false;
+    function setStatus(type, text) {
+      const el = document.getElementById("statusMsg");
+      el.className = "status-msg " + (type === "ok" ? "status-ok" : "status-warn");
+      el.textContent = text;
     }
 
-    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-      email: cleanEmail,
-      password,
+    function unlockLectures(email) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email, module: MODULE_CODE, status: "ACTIVE" }));
+      wm1.textContent = `PHYSIOLOGY101 • ${email}`;
+      gateCard.classList.add("hidden");
+      lecturesSection.classList.remove("hidden");
+    }
+
+    function lockLectures() {
+      localStorage.removeItem(SESSION_KEY);
+      lecturesSection.classList.add("hidden");
+      gateCard.classList.remove("hidden");
+    }
+
+    window.copyNumber = function (num, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(() => {
+          const old = btn.textContent;
+          btn.textContent = "✓ Copied";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+      }
+    };
+
+    async function verifyAccessForUser(user) {
+      const email = (user?.email || "").toLowerCase();
+      const { data, error } = await supabase
+        .from("module_access")
+        .select("status")
+        .eq("email", email)
+        .eq("module_code", MODULE_CODE)
+        .maybeSingle();
+
+      if (error) {
+        setStatus("warn", "Access စစ်ဆေးရာတွင် error တက်ပါသည်: " + error.message);
+        lockLectures();
+        return;
+      }
+
+      if (data?.status === "ACTIVE") {
+        setStatus("ok", "Access အတည်ပြုပြီးပါပြီ။");
+        unlockLectures(email);
+      } else {
+        setStatus(
+          "warn",
+          "RESP access မရသေးပါ (Status: " + (data?.status || "PENDING") + ")။ 09787061440 (KPay/CB Pay) screenshot ကို Telegram/Viber/Messenger သို့ ပို့ပါ။"
+        );
+        lockLectures();
+      }
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setStatus("warn", "Login မအောင်မြင်ပါ: " + error.message);
+        return;
+      }
+      await verifyAccessForUser(data.user);
     });
-    if (authError) {
-      setStatus("warn", "Login မအောင်မြင်ပါ: " + authError.message);
-      return false;
+
+    signUpBtn.addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      if (!email || password.length < 6) {
+        setStatus("warn", "Email နဲ့ အနည်းဆုံး 6 လုံးရှိ Password ထည့်ပါ။");
+        return;
+      }
+
+      const { error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        setStatus("warn", "Sign up error: " + error.message);
+        return;
+      }
+      setStatus(
+        "warn",
+        "Account ဖန်တီးပြီးပါပြီ။ Email confirm လုပ်ပြီး 09787061440 screenshot ပို့ကာ ACTIVE ဖြစ်အောင် စောင့်ပါ။"
+      );
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      lockLectures();
+      setStatus("warn", "Signed out.");
+    });
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (sessionData?.session?.user) {
+      await verifyAccessForUser(sessionData.session.user);
     }
-
-    const { data, error } = await supabase
-      .from("module_access")
-      .select("status, module_code")
-      .eq("email", authData.user.email.toLowerCase())
-      .eq("module_code", MODULE_CODE)
-      .maybeSingle();
-
-    if (error) {
-      setStatus("warn", "Access စစ်ဆေးရာတွင် error တက်ပါသည်: " + error.message);
-      return false;
-    }
-
-    if (data?.status !== "ACTIVE") {
-      setStatus("warn", "RESP module အတွက် ACTIVE ခွင့်ပြုချက် မရှိသေးပါ။");
-      return false;
-    }
-
-    localStorage.setItem(
-      SESSION_KEY,
-      JSON.stringify({ email: authData.user.email.toLowerCase(), module: MODULE_CODE, status: "ACTIVE" })
-    );
-    setStatus("ok", "Access အတည်ပြုပြီးပါပြီ။");
-    return true;
-  };
-</script>
-
-        async function handleAuth(action) {
-            const account = document.getElementById("authAccount").value.trim();
-            const password = document.getElementById("authPassword").value.trim();
-            if (!account || !password) {
-                setStatus("err", "Email/Phone နှင့် Password နှစ်ခုလုံး ထည့်ပါ။");
-                return;
-            }
-            setStatus("warn", "စစ်ဆေးနေပါသည်...");
-            try {
-                const res = await fetch(APPS_SCRIPT_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({ action, account, password, module: "respiratory" })
-                });
-                const data = await res.json();
-                if (data.status === "approved" || data.ok) {
-                    localStorage.setItem(SESSION_KEY, JSON.stringify({ account, time: Date.now() }));
-                    showMember(account);
-                } else if (data.status === "pending") {
-                    setStatus("warn", "သင့် Account သည် Pending အဆင့်တွင် ရှိနေပါသည်။ ငွေလွှဲပြေစာ Screenshot ကို Telegram မှ ပို့ထားပါ။");
-                } else {
-                    setStatus("err", data.message || "ဝင်ရောက်၍ မရပါ။");
-                }
-            } catch (err) {
-                setStatus("err", "Network / Apps Script ချိတ်ဆက်မှု စစ်ဆေးပါ။");
-            }
-        }
-
-        function showMember(account) {
-            document.getElementById("gateSection").style.display = "none";
-            document.getElementById("memberContent").style.display = "block";
-            document.getElementById("memberLabel").textContent = account;
-            document.getElementById("wm1").textContent = "PHYSIOLOGY101 • " + account;
-        }
-
-        function logoutMember() {
-            localStorage.removeItem(SESSION_KEY);
-            location.reload();
-        }
-
-        (function initSession() {
-            const saved = localStorage.getItem(SESSION_KEY);
-            if (!saved) return;
-            try {
-                const parsed = JSON.parse(saved);
-                if (parsed && parsed.account && (Date.now() - parsed.time) < 7 * 24 * 60 * 60 * 1000) {
-                    showMember(parsed.account);
-                }
-            } catch (_) {}
-        })();
-    </script>
+  </script>
 </body>
 </html>
