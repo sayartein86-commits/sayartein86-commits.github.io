@@ -12,13 +12,11 @@
       --gold: #d4af37;
       --gold-light: #f0c95c;
       --text: #f3f6fb;
-      --muted: #b8c5d9;
+      --muted: #c2cfe2;
       --border: rgba(212, 175, 55, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -30,15 +28,15 @@
 
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(7, 19, 36, 0.92);
-      padding: 16px 20px;
+      background: rgba(7, 19, 36, 0.95);
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
     .nav-wrap {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -47,118 +45,88 @@
       flex-wrap: wrap;
     }
 
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand {
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--gold-light);
       text-decoration: none;
       font-size: 18px;
     }
 
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      margin-left: 14px;
-      font-size: 14px;
-      padding: 6px 10px;
+    .btn-nav {
+      background: #17325c;
+      color: #fff;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      border: 1px solid transparent;
+      padding: 6px 12px;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
-    nav a:hover,
-    nav a.active {
-      border-color: var(--border);
-      background: var(--card-soft);
+    .btn-nav.active {
+      background: rgba(212, 175, 55, 0.18);
       color: var(--gold-light);
     }
 
     main {
-      max-width: 920px;
-      margin: 32px auto;
+      max-width: 900px;
+      margin: 28px auto;
       padding: 0 20px 48px;
     }
 
-    .hero-lock {
+    .box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
+    h2, h3 { margin: 0 0 10px; color: var(--gold-light); }
+    p { margin: 6px 0; color: var(--muted); }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 4vw, 34px);
-      color: #ffffff;
-    }
-
-    h2, h3 {
-      margin-top: 0;
-      color: var(--gold-light);
-    }
-
-    p {
-      color: var(--muted);
-      margin: 8px 0;
-    }
-
-    .syllabus-preview {
-      margin-top: 18px;
+    .topics {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
+      margin-top: 12px;
     }
 
-    .topic-item {
+    .topic {
       padding: 12px 14px;
       border-radius: 10px;
       background: var(--card-soft);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 14px;
-      color: var(--text);
     }
 
-    .p101-payment-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .p101-grid {
+    .pay-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-      margin: 18px 0 22px;
+      margin: 14px 0 18px;
     }
 
-    .p101-card {
-      padding: 18px;
-      border-radius: 12px;
+    .pay-card {
+      padding: 16px;
+      border-radius: 10px;
       background: var(--card-soft);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .p101-card p {
-      color: var(--text);
-      margin: 6px 0;
-    }
+    .pay-card p { color: var(--text); }
 
-    .p101-card button {
-      margin-top: 12px;
-      padding: 9px 14px;
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 12px;
       border: 0;
       border-radius: 8px;
       background: var(--gold);
@@ -167,138 +135,105 @@
       cursor: pointer;
     }
 
-    .p101-card button:hover {
-      background: var(--gold-light);
+    .steps {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      color: var(--text);
     }
 
-    .p101-links {
+    .steps li { margin-bottom: 6px; }
+
+    .links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-top: 12px;
     }
 
-    .p101-links a,
-    .p101-viber {
+    .links a, .viber {
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 8px;
       text-decoration: none;
       background: #17325c;
-      color: #ffffff;
+      color: #fff;
       border: 1px solid var(--border);
       font-size: 14px;
-    }
-
-    .p101-links a:hover {
-      background: #21467e;
-    }
-
-    .note-box {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--gold);
-      font-size: 14px;
-      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="index.html">PHYSIOLOGY101</a>
+      <div class="nav-left">
+        <button type="button" class="btn-nav" onclick="goBackToOverview()">← Back</button>
+        <a class="brand" href="./">PHYSIOLOGY101</a>
+      </div>
       <nav>
-        <a href="index.html">Overview</a>
-        <a class="active" href="full-lectures.html">Full Lectures</a>
+        <a class="btn-nav" href="./">Overview (Free)</a>
+        <a class="btn-nav active" href="full-lectures.html">Full Lectures (Paid)</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero-lock">
-      <span class="badge">COMING SOON • MEMBERS ONLY</span>
-      <h1>Full Lectures — Mechanics of Breathing</h1>
-      <p>
-        ဗီဒီယိုဖိုင်များကို တစ်ဆင့်ချင်း တင်နေဆဲဖြစ်ပြီး အပြီးသတ် Full Lectures Access အတွက်
-        Membership ကြိုတင်စာရင်းသွင်းနိုင်ပါသည်။
-      </p>
-
-      <div class="syllabus-preview">
-        <div class="topic-item">1. Respiratory Apparatus / Pump</div>
-        <div class="topic-item">2. Compliance &amp; Elasticity</div>
-        <div class="topic-item">3. Muscles Involved in Breathing</div>
-        <div class="topic-item">4. Respiratory Movements</div>
-        <div class="topic-item">5. Static Pressure–Volume Curves</div>
-        <div class="topic-item">6. Ventilation Pressure Changes</div>
+    <section class="box">
+      <h1>Mechanics of Breathing — Full Lectures</h1>
+      <div class="topics">
+        <div class="topic">1. Respiratory Apparatus / Pump</div>
+        <div class="topic">2. Compliance &amp; Elasticity</div>
+        <div class="topic">3. Muscles Involved in Breathing</div>
+        <div class="topic">4. Respiratory Movements</div>
+        <div class="topic">5. Static Pressure–Volume Curves</div>
+        <div class="topic">6. Ventilation Pressure Changes</div>
       </div>
     </section>
 
-    <section id="member-payment" class="p101-payment-box">
-      <h2>Membership Payment &amp; Manual Verification</h2>
-      <p>
-        အောက်ပါ KBZPay သို့မဟုတ် CBPay သို့ ငွေလွှဲပြီး screenshot နှင့် အကောင့်အချက်အလက်ကို
-        Admin ထံ ပို့ပေးပါ။
-      </p>
+    <section class="box">
+      <h2>Paid Access — ငွေလွှဲပြီး Account ဖွင့်ရန်</h2>
+      <ol class="steps">
+        <li>အောက်ပါ KBZPay / CBPay သို့ ငွေလွှဲပါ။</li>
+        <li>Screenshot နှင့်အတူ <strong>Register လုပ်ထားသည့် Email</strong> နှင့် <strong>ဖုန်းနံပါတ်</strong> ကို Admin ထံ ပို့ပါ။</li>
+        <li>Admin က Approve လုပ်ပြီးပါက Sign In ဝင်၍ Full Lectures ကြည့်နိုင်ပါသည်။</li>
+      </ol>
 
-      <div class="p101-grid">
-        <div class="p101-card">
+      <div class="pay-grid">
+        <div class="pay-card">
           <h3>KBZPay</h3>
           <p><strong>Name:</strong> Tein Hlyun Min</p>
           <p><strong>Phone:</strong> 09787061440</p>
-          <button type="button" onclick="copyText('09787061440', this)">Copy Number</button>
+          <button type="button" class="copy-btn" onclick="copyNum('09787061440', this)">Copy Number</button>
         </div>
-
-        <div class="p101-card">
+        <div class="pay-card">
           <h3>CBPay</h3>
           <p><strong>Name:</strong> Tein Hlyun Min</p>
           <p><strong>Phone:</strong> 09787061440</p>
-          <button type="button" onclick="copyText('09787061440', this)">Copy Number</button>
+          <button type="button" class="copy-btn" onclick="copyNum('09787061440', this)">Copy Number</button>
         </div>
       </div>
 
-      <div>
-        <h3>Send Payment Screenshot</h3>
-        <div class="p101-links">
-          <a href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">Telegram Admin</a>
-          <a href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">Facebook Profile</a>
-          <span class="p101-viber">Viber: <strong>09787061440</strong></span>
-        </div>
-      </div>
-
-      <div class="note-box">
-        နောက်ပိုင်း unlisted YouTube lecture link များ ထည့်သွင်းပြီးချိန်တွင် ဤစာမျက်နှာမှတစ်ဆင့်
-        အတည်ပြုပြီးသား member များ ကြည့်ရှုနိုင်မည်ဖြစ်သည်။
+      <div class="links">
+        <a href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">Telegram Admin</a>
+        <a href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">Facebook</a>
+        <span class="viber">Viber: <strong>09787061440</strong></span>
       </div>
     </section>
   </main>
 
   <script>
-    function copyText(text, btn) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+    function goBackToOverview() {
+      if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+        window.history.back();
       } else {
-        fallbackCopy(text, btn);
+        window.location.href = "./";
       }
     }
 
-    function fallbackCopy(text, btn) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showCopied(btn);
-    }
-
-    function showCopied(btn) {
-      const prev = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => {
-        btn.textContent = prev;
-      }, 1500);
+    function copyNum(text, btn) {
+      navigator.clipboard?.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = old), 1500);
+      });
     }
   </script>
 </body>
