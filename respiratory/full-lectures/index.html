@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHYSIOLOGY101 — Full Lectures</title>
+  <title>PHYSIOLOGY101 — Payment</title>
   <style>
     :root {
-      --bg: #071324;
-      --card: #0e223d;
-      --card-soft: rgba(255, 255, 255, 0.05);
-      --gold: #d4af37;
-      --gold-light: #f0c95c;
-      --text: #f3f6fb;
-      --muted: #c2cfe2;
-      --border: rgba(212, 175, 55, 0.35);
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --gold: #c9a227;
+      --btn-bg: #111827;
+      --btn-text: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -21,22 +21,22 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, #06101e 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
     header {
+      background: var(--card);
       border-bottom: 1px solid var(--border);
-      background: rgba(7, 19, 36, 0.95);
-      padding: 14px 20px;
+      padding: 12px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
     .nav-wrap {
-      max-width: 900px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -53,15 +53,15 @@
 
     .brand {
       font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      color: var(--text);
       text-decoration: none;
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .btn-nav {
-      background: #17325c;
-      color: #fff;
+      background: #f3f4f6;
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 12px;
@@ -70,94 +70,151 @@
       cursor: pointer;
     }
 
-    .btn-nav.active {
-      background: rgba(212, 175, 55, 0.18);
-      color: var(--gold-light);
+    .btn-nav:hover {
+      background: #e5e7eb;
     }
 
     main {
-      max-width: 900px;
+      max-width: 720px;
       margin: 28px auto;
-      padding: 0 20px 48px;
+      padding: 0 16px 48px;
     }
 
     .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
-    h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-    h2, h3 { margin: 0 0 10px; color: var(--gold-light); }
-    p { margin: 6px 0; color: var(--muted); }
-
-    .topics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--text);
     }
 
-    .topic {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--card-soft);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .steps {
+      margin: 10px 0 18px;
+      padding-left: 20px;
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    .steps li {
+      margin-bottom: 6px;
+    }
+
+    .steps strong {
+      color: var(--text);
     }
 
     .pay-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin: 14px 0 18px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .pay-card {
       padding: 16px;
-      border-radius: 10px;
-      background: var(--card-soft);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid var(--border);
     }
 
-    .pay-card p { color: var(--text); }
-
-    .copy-btn {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--gold);
-      color: #071324;
+    .bank-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
       font-weight: 700;
-      cursor: pointer;
+      font-size: 15px;
     }
 
-    .steps {
-      margin: 10px 0 16px;
-      padding-left: 20px;
+    .bank-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .logo-kbz {
+      background: #0054a6;
+    }
+
+    .logo-cb {
+      background: #007a3d;
+      border: 1px solid #f5c400;
+    }
+
+    .pay-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pay-card p strong {
       color: var(--text);
     }
 
-    .steps li { margin-bottom: 6px; }
+    .copy-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-    .links {
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .contact-links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
     }
 
-    .links a, .viber {
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 10px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      background: #17325c;
-      color: #fff;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      background: #fafafa;
+      color: var(--text);
+      text-decoration: none;
       font-size: 14px;
+      font-weight: 500;
+    }
+
+    .contact-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .contact-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -165,48 +222,71 @@
   <header>
     <div class="nav-wrap">
       <div class="nav-left">
-        <button type="button" class="btn-nav" onclick="goBackToOverview()">← Back</button>
+        <button type="button" class="btn-nav" onclick="goBack()">← Back</button>
         <a class="brand" href="./">PHYSIOLOGY101</a>
       </div>
-      <nav>
-        <a class="btn-nav" href="./">Overview (Free)</a>
-        <a class="btn-nav active" href="full-lectures.html">Full Lectures (Paid)</a>
-      </nav>
+      <a class="btn-nav" href="./">Overview</a>
     </div>
-    
+  </header>
+
+  <main>
     <section class="box">
-      <h2>Paid Access — ငွေလွှဲပြီး Account ဖွင့်ရန်</h2>
+      <h1>Paid Full Lectures — ငွေလွှဲရန်</h1>
       <ol class="steps">
-        <li>အောက်ပါ KBZPay / CBPay သို့ ငွေလွှဲပါ။</li>
-        <li>Screenshot နှင့်အတူ <strong>Register လုပ်ထားသည့် Email</strong> နှင့် <strong>ဖုန်းနံပါတ်</strong> ကို Admin ထံ ပို့ပါ။</li>
-        <li>Admin က Approve လုပ်ပြီးပါက Sign In ဝင်၍ Full Lectures ကြည့်နိုင်ပါသည်။</li>
+        <li>အောက်ပါ <strong>KBZPay</strong> သို့မဟုတ် <strong>CBPay</strong> သို့ ငွေလွှဲပါ။</li>
+        <li>Screenshot နှင့်အတူ <strong>Email</strong> နှင့် <strong>ဖုန်းနံပါတ်</strong> ကို အောက်ပါ channel တစ်ခုခုသို့ ပို့ပေးပါ။</li>
       </ol>
 
       <div class="pay-grid">
         <div class="pay-card">
-          <h3>KBZPay</h3>
+          <div class="bank-head">
+            <span class="bank-logo logo-kbz">KP</span>
+            <span>KBZPay</span>
+          </div>
           <p><strong>Name:</strong> Tein Hlyun Min</p>
           <p><strong>Phone:</strong> 09787061440</p>
           <button type="button" class="copy-btn" onclick="copyNum('09787061440', this)">Copy Number</button>
         </div>
+
         <div class="pay-card">
-          <h3>CBPay</h3>
+          <div class="bank-head">
+            <span class="bank-logo logo-cb">CB</span>
+            <span>CBPay</span>
+          </div>
           <p><strong>Name:</strong> Tein Hlyun Min</p>
           <p><strong>Phone:</strong> 09787061440</p>
           <button type="button" class="copy-btn" onclick="copyNum('09787061440', this)">Copy Number</button>
         </div>
       </div>
 
-      <div class="links">
-        <a href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">Telegram Admin</a>
-        <a href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">Facebook</a>
-        <span class="viber">Viber: <strong>09787061440</strong></span>
+      <h3>Screenshot ပို့ရန်</h3>
+      <div class="contact-links">
+        <a class="contact-btn" href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <a class="contact-btn" href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#0084FF" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.14 10-9.27S17.52 2 12 2zm1 12.46-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/>
+          </svg>
+          <span>Messenger</span>
+        </a>
+
+        <a class="contact-btn" href="viber://chat?number=%2B959787061440">
+          <svg viewBox="0 0 24 24" fill="#7360F2" aria-hidden="true">
+            <path d="M12 2C6.75 2 2.5 5.9 2.5 10.7c0 2.57 1.24 4.88 3.22 6.47V21l3.6-1.97c.86.24 1.76.37 2.68.37 5.25 0 9.5-3.9 9.5-8.7S17.25 2 12 2zm3.78 12.28c-.28.45-.86.78-1.45.82-.38.03-.87-.06-1.4-.28-.99-.4-2.06-1.08-2.99-2.01-.93-.93-1.61-2-2.01-2.99-.22-.53-.31-1.02-.28-1.4.04-.59.37-1.17.82-1.45.22-.14.5-.12.69.06l1.02 1.02c.18.18.21.46.07.68l-.42.66c-.09.14-.07.33.04.45.49.55 1.11 1.17 1.66 1.66.12.11.31.13.45.04l.66-.42c.22-.14.5-.11.68.07l1.02 1.02c.18.19.2.47.06.69z"/>
+          </svg>
+          <span>Viber: 09787061440</span>
+        </a>
       </div>
     </section>
   </main>
 
   <script>
-    function goBackToOverview() {
+    function goBack() {
       if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
         window.history.back();
       } else {
