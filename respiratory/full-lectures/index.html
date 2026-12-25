@@ -3,311 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Respiratory Full Lectures | PHYSIOLOGY101</title>
+  <title>PHYSIOLOGY101 — Full Lectures</title>
   <style>
     :root {
-      --navy-deep: #060f20;
-      --navy-mid: #0e2445;
-      --navy-light: #193a6b;
-      --gold-bright: #f7d97a;
-      --gold-main: #d4af37;
-      --bg-page: #f4f6fa;
-      --card-bg: #ffffff;
-      --text-dark: #111827;
-      --text-muted: #526074;
-      --ok-bg: #e8f7ee;
-      --ok-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+      --bg: #071324;
+      --card: #0e223d;
+      --card-soft: rgba(255, 255, 255, 0.05);
+      --gold: #d4af37;
+      --gold-light: #f0c95c;
+      --text: #f3f6fb;
+      --muted: #b8c5d9;
+      --border: rgba(212, 175, 55, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-dark);
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #06101e 0%, var(--bg) 100%);
+      color: var(--text);
       line-height: 1.6;
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
-      color: #fff;
-      padding: 20px;
-      border-bottom: 3px solid var(--gold-main);
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 19, 36, 0.92);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    header .wrap { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    header h1 { font-size: 1.25rem; color: var(--gold-bright); }
-    header a { color: #fff; text-decoration: none; font-size: 0.9rem; opacity: 0.9; }
 
-    main { max-width: 960px; margin: 24px auto; padding: 0 16px 48px; }
-    .card {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(6, 15, 32, 0.08);
-      margin-bottom: 20px;
-    }
-    .card h2 { font-size: 1.15rem; color: var(--navy-mid); margin-bottom: 10px; }
-    .muted { color: var(--text-muted); font-size: 0.95rem; }
-
-    .pay-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-    .pay-item {
-      border: 1px solid #d9e2ec;
-      border-radius: 10px;
-      padding: 12px;
-      background: #f8fafc;
-    }
-    .pay-item strong { display: block; color: var(--navy-deep); }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-
-    button, .link-btn {
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 0.92rem;
-    }
-    .btn-gold { background: var(--gold-main); color: var(--navy-deep); }
-    .btn-navy { background: var(--navy-mid); color: #fff; }
-    .btn-ghost { background: #e5e7eb; color: var(--text-dark); }
-
-    .form-grid { display: grid; gap: 12px; margin-top: 12px; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 1rem;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .status-msg {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 0.93rem;
-      display: none;
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 18px;
     }
-    .status-ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-    .status-warn { display: block; background: var(--warn-bg); color: var(--warn-text); }
 
-    .video-wrap {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #000;
-      margin-top: 12px;
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
     }
-    .video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+
+    nav a:hover,
+    nav a.active {
+      border-color: var(--border);
+      background: var(--card-soft);
+      color: var(--gold-light);
     }
-    .watermark {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      background: rgba(6, 15, 32, 0.65);
-      color: var(--gold-bright);
+
+    main {
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
+    }
+
+    .hero-lock {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      pointer-events: none;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
-    .hidden { display: none; }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 34px);
+      color: #ffffff;
+    }
+
+    h2, h3 {
+      margin-top: 0;
+      color: var(--gold-light);
+    }
+
+    p {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .syllabus-preview {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .topic-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .p101-payment-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .p101-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .p101-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .p101-card p {
+      color: var(--text);
+      margin: 6px 0;
+    }
+
+    .p101-card button {
+      margin-top: 12px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #071324;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p101-card button:hover {
+      background: var(--gold-light);
+    }
+
+    .p101-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .p101-links a,
+    .p101-viber {
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      background: #17325c;
+      color: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .p101-links a:hover {
+      background: #21467e;
+    }
+
+    .note-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
+      font-size: 14px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <h1>Respiratory Full Lectures | PHYSIOLOGY101</h1>
-      <a href="../../index.html">← Home</a>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">PHYSIOLOGY101</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a class="active" href="full-lectures.html">Full Lectures</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="card" id="gateCard">
-      <h2>Module Access Login & Payment Verification</h2>
-      <p class="muted">
-        <strong>RESP</strong> module ကို ကြည့်ရှုရန် Supabase account ဖြင့် ဝင်ရောက်ပါ။ Access မရသေးပါက
-        <strong>09787061440</strong> (KPay / CB Pay) သို့ ငွေလွှဲပြီး screenshot ကို Telegram, Viber သို့မဟုတ် Facebook Messenger သို့ ပို့ပေးပါ။
+    <section class="hero-lock">
+      <span class="badge">COMING SOON • MEMBERS ONLY</span>
+      <h1>Full Lectures — Mechanics of Breathing</h1>
+      <p>
+        ဗီဒီယိုဖိုင်များကို တစ်ဆင့်ချင်း တင်နေဆဲဖြစ်ပြီး အပြီးသတ် Full Lectures Access အတွက်
+        Membership ကြိုတင်စာရင်းသွင်းနိုင်ပါသည်။
       </p>
 
-      <div class="pay-box">
-        <div class="pay-item">
-          <strong>KPay / CB Pay Number</strong>
-          <span>09787061440</span>
-          <div class="btn-row">
-            <button type="button" class="btn-ghost" onclick="copyNumber('09787061440', this)">Copy Number</button>
-          </div>
-        </div>
-        <div class="pay-item">
-          <strong>Send Payment Screenshot</strong>
-          <div class="btn-row">
-            <a class="link-btn btn-navy" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
-            <a class="link-btn btn-navy" href="viber://chat?number=%2B959787061440">Viber</a>
-            <a class="link-btn btn-navy" href="https://m.me/" target="_blank" rel="noopener">Messenger</a>
-          </div>
-        </div>
+      <div class="syllabus-preview">
+        <div class="topic-item">1. Respiratory Apparatus / Pump</div>
+        <div class="topic-item">2. Compliance &amp; Elasticity</div>
+        <div class="topic-item">3. Muscles Involved in Breathing</div>
+        <div class="topic-item">4. Respiratory Movements</div>
+        <div class="topic-item">5. Static Pressure–Volume Curves</div>
+        <div class="topic-item">6. Ventilation Pressure Changes</div>
       </div>
-
-      <form class="form-grid" id="loginForm">
-        <input type="email" id="loginEmail" placeholder="Email (e.g. teinhlyun@gmail.com)" required />
-        <input type="password" id="loginPassword" placeholder="Password" required />
-        <div class="btn-row">
-          <button type="submit" class="btn-gold">Sign In & Check Access</button>
-          <button type="button" class="btn-ghost" id="signUpBtn">Create Account (PENDING)</button>
-        </div>
-      </form>
-
-      <div class="status-msg" id="statusMsg"></div>
     </section>
 
-    <section class="card hidden" id="lecturesSection">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2>Mechanics of Breathing — Full Lecture</h2>
-        <button type="button" class="btn-ghost" id="logoutBtn">Sign Out</button>
+    <section id="member-payment" class="p101-payment-box">
+      <h2>Membership Payment &amp; Manual Verification</h2>
+      <p>
+        အောက်ပါ KBZPay သို့မဟုတ် CBPay သို့ ငွေလွှဲပြီး screenshot နှင့် အကောင့်အချက်အလက်ကို
+        Admin ထံ ပို့ပေးပါ။
+      </p>
+
+      <div class="p101-grid">
+        <div class="p101-card">
+          <h3>KBZPay</h3>
+          <p><strong>Name:</strong> Tein Hlyun Min</p>
+          <p><strong>Phone:</strong> 09787061440</p>
+          <button type="button" onclick="copyText('09787061440', this)">Copy Number</button>
+        </div>
+
+        <div class="p101-card">
+          <h3>CBPay</h3>
+          <p><strong>Name:</strong> Tein Hlyun Min</p>
+          <p><strong>Phone:</strong> 09787061440</p>
+          <button type="button" onclick="copyText('09787061440', this)">Copy Number</button>
+        </div>
       </div>
-      <div class="video-wrap">
-        <div class="watermark" id="wm1">PHYSIOLOGY101</div>
-        <iframe
-          id="lectureFrame"
-          src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1?rel=0&modestbranding=1"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+
+      <div>
+        <h3>Send Payment Screenshot</h3>
+        <div class="p101-links">
+          <a href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">Telegram Admin</a>
+          <a href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">Facebook Profile</a>
+          <span class="p101-viber">Viber: <strong>09787061440</strong></span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        နောက်ပိုင်း unlisted YouTube lecture link များ ထည့်သွင်းပြီးချိန်တွင် ဤစာမျက်နှာမှတစ်ဆင့်
+        အတည်ပြုပြီးသား member များ ကြည့်ရှုနိုင်မည်ဖြစ်သည်။
       </div>
     </section>
   </main>
 
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-    const SUPABASE_URL = "https://nolgfzuejvfvswymcfha.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KlrWQmnBknBnmh7A6Nz6VA_-vrXJBxf";
-    const MODULE_CODE = "RESP";
-    const SESSION_KEY = "phys101_resp_member";
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-    const gateCard = document.getElementById("gateCard");
-    const lecturesSection = document.getElementById("lecturesSection");
-    const loginForm = document.getElementById("loginForm");
-    const signUpBtn = document.getElementById("signUpBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const wm1 = document.getElementById("wm1");
-
-    function setStatus(type, text) {
-      const el = document.getElementById("statusMsg");
-      el.className = "status-msg " + (type === "ok" ? "status-ok" : "status-warn");
-      el.textContent = text;
-    }
-
-    function unlockLectures(email) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ email, module: MODULE_CODE, status: "ACTIVE" }));
-      wm1.textContent = `PHYSIOLOGY101 • ${email}`;
-      gateCard.classList.add("hidden");
-      lecturesSection.classList.remove("hidden");
-    }
-
-    function lockLectures() {
-      localStorage.removeItem(SESSION_KEY);
-      lecturesSection.classList.add("hidden");
-      gateCard.classList.remove("hidden");
-    }
-
-    window.copyNumber = function (num, btn) {
+  <script>
+    function copyText(text, btn) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(() => {
-          const old = btn.textContent;
-          btn.textContent = "✓ Copied";
-          setTimeout(() => { btn.textContent = old; }, 1600);
-        });
-      }
-    };
-
-    async function verifyAccessForUser(user) {
-      const email = (user?.email || "").toLowerCase();
-      const { data, error } = await supabase
-        .from("module_access")
-        .select("status")
-        .eq("email", email)
-        .eq("module_code", MODULE_CODE)
-        .maybeSingle();
-
-      if (error) {
-        setStatus("warn", "Access စစ်ဆေးရာတွင် error တက်ပါသည်: " + error.message);
-        lockLectures();
-        return;
-      }
-
-      if (data?.status === "ACTIVE") {
-        setStatus("ok", "Access အတည်ပြုပြီးပါပြီ။");
-        unlockLectures(email);
+        navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
       } else {
-        setStatus(
-          "warn",
-          "RESP access မရသေးပါ (Status: " + (data?.status || "PENDING") + ")။ 09787061440 (KPay/CB Pay) screenshot ကို Telegram/Viber/Messenger သို့ ပို့ပါ။"
-        );
-        lockLectures();
+        fallbackCopy(text, btn);
       }
     }
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
+    function fallbackCopy(text, btn) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showCopied(btn);
+    }
 
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        setStatus("warn", "Login မအောင်မြင်ပါ: " + error.message);
-        return;
-      }
-      await verifyAccessForUser(data.user);
-    });
-
-    signUpBtn.addEventListener("click", async () => {
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-      if (!email || password.length < 6) {
-        setStatus("warn", "Email နဲ့ အနည်းဆုံး 6 လုံးရှိ Password ထည့်ပါ။");
-        return;
-      }
-
-      const { error } = await supabase.auth.signUp({ email, password });
-      if (error) {
-        setStatus("warn", "Sign up error: " + error.message);
-        return;
-      }
-      setStatus(
-        "warn",
-        "Account ဖန်တီးပြီးပါပြီ။ Email confirm လုပ်ပြီး 09787061440 screenshot ပို့ကာ ACTIVE ဖြစ်အောင် စောင့်ပါ။"
-      );
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await supabase.auth.signOut();
-      lockLectures();
-      setStatus("warn", "Signed out.");
-    });
-
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (sessionData?.session?.user) {
-      await verifyAccessForUser(sessionData.session.user);
+    function showCopied(btn) {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1500);
     }
   </script>
 </body>
