@@ -717,20 +717,46 @@
             document.getElementById("unlockModal").classList.remove("open");
         }
 
-        function verifyModuleCode() {
-            const entered = document.getElementById("accessCodeInput").value.trim().toUpperCase();
-            const msg = document.getElementById("modalMsg");
-            if (!entered) {
-                msg.textContent = "ကျေးဇူးပြု၍ Module Access Code ထည့်သွင်းပါ။";
-                return;
-            }
-            if (entered === currentModule.code) {
-                sessionStorage.setItem("phys101_unlock_" + currentModule.code, "1");
-                window.location.href = currentModule.url;
-            } else {
-                msg.textContent = "ဤ Module အတွက် Code မကိုက်ညီပါ။";
-            }
-        }
+        const VERIFY_API_URL = "https://script.google.com/macros/s/AKfycbxnbrL5EBPll5-OSvQUDI_XrMZ8iwe5hAgGCNVmrx7k9gVYb9nPYoEKPGYDngIqGlbbMA/exec";
+
+async function verifyModuleCode() {
+  const emailEl = document.getElementById("accessEmailInput");
+  const codeEl = document.getElementById("accessCodeInput");
+  const msg = document.getElementById("modalMsg");
+
+  const email = (emailEl ? emailEl.value : "").trim().toLowerCase();
+  const code = (codeEl ? codeEl.value : "").trim().toUpperCase();
+  const moduleCode = (currentModule && currentModule.code ? currentModule.code : "RESP").trim().toUpperCase();
+
+  if (!email || !email.includes("@")) {
+    msg.textContent = "ကျေးဇူးပြု၍ Email လိပ်စာ မှန်ကန်စွာ ထည့်သွင်းပါ။";
+    return;
+  }
+  if (!code) {
+    msg.textContent = "ကျေးဇူးပြု၍ Module Access Code ထည့်သွင်းပါ။";
+    return;
+  }
+
+  msg.textContent = "စစ်ဆေးနေပါသည်...";
+
+  try {
+    const res = await fetch(VERIFY_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ email, module: moduleCode, code })
+    });
+    const data = await res.json();
+
+    if (data && data.ok) {
+      sessionStorage.setItem("PHYSIO_UNLOCK_" + moduleCode, "1");
+      msg.textContent = "အတည်ပြုပြီးပါပြီ။ ဖွင့်နေပါသည်...";
+      window.location.href = currentModule.url;
+    } else {
+      msg.textContent = (data && data.message) ? data.message : "Email သို့မဟုတ် Code မကိုက်ညီပါ။";
+    }
+  } catch (err) {
+    msg.textContent = "ချိတ်ဆက်မှု အဆင်မပြေပါ။ ထပ်မံကြိုးစားကြည့်ပါ။";
+  }
+}
     </script>
 </body>
 </html>
