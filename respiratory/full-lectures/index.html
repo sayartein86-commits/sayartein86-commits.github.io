@@ -445,6 +445,57 @@
                 });
             }
         }
+        <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://nolgfzuejvfvswymcfha.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY"; // sb_publishable_...
+  const MODULE_CODE = "RESP";
+  const SESSION_KEY = "phys101_resp_member";
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  window.phys101Login = async function (email, password) {
+    const cleanEmail = (email || "").trim().toLowerCase();
+    if (!cleanEmail || !password) {
+      setStatus("warn", "Email နဲ့ Password ထည့်ပါ။");
+      return false;
+    }
+
+    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+      email: cleanEmail,
+      password,
+    });
+    if (authError) {
+      setStatus("warn", "Login မအောင်မြင်ပါ: " + authError.message);
+      return false;
+    }
+
+    const { data, error } = await supabase
+      .from("module_access")
+      .select("status, module_code")
+      .eq("email", authData.user.email.toLowerCase())
+      .eq("module_code", MODULE_CODE)
+      .maybeSingle();
+
+    if (error) {
+      setStatus("warn", "Access စစ်ဆေးရာတွင် error တက်ပါသည်: " + error.message);
+      return false;
+    }
+
+    if (data?.status !== "ACTIVE") {
+      setStatus("warn", "RESP module အတွက် ACTIVE ခွင့်ပြုချက် မရှိသေးပါ။");
+      return false;
+    }
+
+    localStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({ email: authData.user.email.toLowerCase(), module: MODULE_CODE, status: "ACTIVE" })
+    );
+    setStatus("ok", "Access အတည်ပြုပြီးပါပြီ။");
+    return true;
+  };
+</script>
 
         async function handleAuth(action) {
             const account = document.getElementById("authAccount").value.trim();
