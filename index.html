@@ -615,7 +615,9 @@
                 <p>အသက်ရှူလမ်းကြောင်းဆိုင်ရာ ခြုံငုံသုံးသပ်ချက်များနှင့် Mechanics of Breathing အပါအဝင် အသေးစိတ် သင်ခန်းစာများ။</p>
                 <div class="card-links">
                     <a href="respiratory/overview/index.html" class="card-btn card-btn-primary">Overview (Free)</a>
-                    <button type="button" class="card-btn card-btn-gold" onclick="openUnlockModal('Respiratory Physiology', '35,000 Ks', 'respiratory/full-lectures/index.html', 'RESP35')">
+                    <a class="card-btn card-btn-gold" href="./respiratory/full-lectures/index.html">
+  Full Lectures • 35k
+</a>
                         Full Lectures • 35k
                     </button>
                 </div>
@@ -661,13 +663,7 @@
         </div>
     </main>
 
-    <!-- Per-Module Unlock Modal -->
-    <div id="unlockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h3 id="modalTitle">Module Full Lectures</h3>
-                <button type="button" class="modal-close" onclick="closeUnlockModal()">✕</button>
-            </div>
+    
             <p style="font-size:0.9rem; color:#526074;">ဤ Module အတွက်သာ သက်ဆိုင်သော Lifetime Access ဖြစ်ပါသည်။</p>
             <div class="modal-price-box">
                 <strong id="modalPrice">35,000 Ks</strong>
@@ -704,59 +700,7 @@
             }
         }
 
-        function openUnlockModal(title, price, url, code) {
-            currentModule = { url, code };
-            document.getElementById("modalTitle").textContent = title + " — Full Lectures";
-            document.getElementById("modalPrice").textContent = price;
-            document.getElementById("accessCodeInput").value = "";
-            document.getElementById("modalMsg").textContent = "";
-            document.getElementById("unlockModal").classList.add("open");
-        }
-
-        function closeUnlockModal() {
-            document.getElementById("unlockModal").classList.remove("open");
-        }
-
-        const VERIFY_API_URL = "https://script.google.com/macros/s/AKfycbxnbrL5EBPll5-OSvQUDI_XrMZ8iwe5hAgGCNVmrx7k9gVYb9nPYoEKPGYDngIqGlbbMA/exec";
-
-async function verifyModuleCode() {
-  const emailEl = document.getElementById("accessEmailInput");
-  const codeEl = document.getElementById("accessCodeInput");
-  const msg = document.getElementById("modalMsg");
-
-  const email = (emailEl ? emailEl.value : "").trim().toLowerCase();
-  const code = (codeEl ? codeEl.value : "").trim().toUpperCase();
-  const moduleCode = (currentModule && currentModule.code ? currentModule.code : "RESP").trim().toUpperCase();
-
-  if (!email || !email.includes("@")) {
-    msg.textContent = "ကျေးဇူးပြု၍ Email လိပ်စာ မှန်ကန်စွာ ထည့်သွင်းပါ။";
-    return;
-  }
-  if (!code) {
-    msg.textContent = "ကျေးဇူးပြု၍ Module Access Code ထည့်သွင်းပါ။";
-    return;
-  }
-
-  msg.textContent = "စစ်ဆေးနေပါသည်...";
-
-  try {
-    const res = await fetch(VERIFY_API_URL, {
-      method: "POST",
-      body: JSON.stringify({ email, module: moduleCode, code })
-    });
-    const data = await res.json();
-
-    if (data && data.ok) {
-      sessionStorage.setItem("PHYSIO_UNLOCK_" + moduleCode, "1");
-      msg.textContent = "အတည်ပြုပြီးပါပြီ။ ဖွင့်နေပါသည်...";
-      window.location.href = currentModule.url;
-    } else {
-      msg.textContent = (data && data.message) ? data.message : "Email သို့မဟုတ် Code မကိုက်ညီပါ။";
-    }
-  } catch (err) {
-    msg.textContent = "ချိတ်ဆက်မှု အဆင်မပြေပါ။ ထပ်မံကြိုးစားကြည့်ပါ။";
-  }
-}
+        
     </script>
 </body>
 </html>
