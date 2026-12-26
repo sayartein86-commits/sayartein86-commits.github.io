@@ -8,7 +8,6 @@
     :root {
       --navy-deep: #060f20;
       --navy-mid: #0e2445;
-      --navy-light: #193a6b;
       --gold-bright: #f7d97a;
       --gold-main: #d4af37;
       --bg-page: #f4f6fa;
@@ -88,13 +87,16 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--navy-mid);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--navy-mid); color: #fff; }
 
     .form-grid { display: grid; gap: 12px; }
-    label { font-size: 0.88rem; font-weight: 600; color: var(--navy-mid); display: block; margin-bottom: 4px; }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      display: block;
+      margin-bottom: 4px;
+    }
     input {
       width: 100%;
       padding: 12px 13px;
@@ -107,19 +109,23 @@
     button, .link-btn {
       border: 0;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 0.94rem;
+      gap: 8px;
+      font-size: 0.92rem;
     }
     .btn-gold { background: var(--gold-main); color: var(--navy-deep); }
     .btn-navy { background: var(--navy-mid); color: #fff; }
     .btn-ghost { background: #e5e7eb; color: var(--text-dark); }
+
+    .btn-tg { background: #0088cc; color: #fff; }
+    .btn-msg { background: #0084ff; color: #fff; }
+    .btn-viber { background: #7360f2; color: #fff; }
 
     .info-box {
       margin-top: 20px;
@@ -139,7 +145,7 @@
 
     .pay-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
@@ -149,7 +155,26 @@
       border-radius: 12px;
       padding: 14px;
     }
-    .pay-card strong { color: var(--navy-deep); display: block; margin-bottom: 4px; }
+    .pay-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .logo-kbz { background: #0056b3; }
+    .logo-cb { background: #16a34a; }
 
     .status-msg {
       margin-top: 14px;
@@ -238,8 +263,8 @@
           <span class="muted">• ယခုဝင်နေသော Module (RESP) Full Lectures • Lifetime Access</span>
         </div>
         <p class="muted">
-          အောက်ပါ Register ကို နှိပ်ပြီး Email နှင့် Phone ဖြည့်ပါ။ ပြီးနောက် KPay / CBPay ငွေလွှဲ screenshot ကို
-          Telegram, Messenger သို့မဟုတ် Viber သို့ ပို့ပေးပါ။
+          Register ကို နှိပ်ပြီး Email နှင့် Phone ဖြည့်ပါ။ ပြီးနောက် KBZPay / CBPay (09787061440) သို့
+          ငွေလွှဲပြီး screenshot ကို Telegram, Messenger သို့မဟုတ် Viber သို့ ပို့ပေးပါ။
         </p>
         <div class="btn-row">
           <button type="button" class="btn-gold" id="openRegisterFormBtn">Register</button>
@@ -270,19 +295,57 @@
 
         <div class="pay-grid">
           <div class="pay-card">
-            <strong>KBZPay / CBPay (35,000 Ks)</strong>
-            <div class="muted">Name: Tein Hlyun Min</div>
-            <div style="margin:6px 0; font-weight:700;">09787061440</div>
-            <button type="button" class="btn-ghost" onclick="copyNumber('09787061440', this)">Copy Number</button>
-          </div>
-          <div class="pay-card">
-            <strong>Screenshot ပို့ရန်</strong>
-            <div class="muted" style="margin-bottom:8px;">ငွေလွှဲ slip + Email/Phone ကို ပို့ပါ</div>
-            <div class="btn-row">
-              <a class="link-btn btn-navy" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
-              <a class="link-btn btn-navy" href="https://m.me/" target="_blank" rel="noopener">Messenger</a>
-              <a class="link-btn btn-navy" href="viber://chat?number=%2B959787061440">Viber</a>
+            <div class="pay-head">
+              <span class="logo-badge logo-kbz">KBZ</span>
+              <div>
+                <strong>KBZPay</strong>
+                <div class="muted">Tein Hlyun Min</div>
+              </div>
             </div>
+            <div style="font-weight:700;">09787061440</div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" onclick="copyNumber('09787061440', this)">Copy Number</button>
+            </div>
+          </div>
+
+          <div class="pay-card">
+            <div class="pay-head">
+              <span class="logo-badge logo-cb">CB</span>
+              <div>
+                <strong>CBPay</strong>
+                <div class="muted">Tein Hlyun Min</div>
+              </div>
+            </div>
+            <div style="font-weight:700;">09787061440</div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" onclick="copyNumber('09787061440', this)">Copy Number</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top:14px;">
+          <strong>Payment Screenshot ပို့ရန်</strong>
+          <div class="btn-row">
+            <a class="link-btn btn-tg" href="https://t.me/physiology101admincontact" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+              Telegram
+            </a>
+
+            <a class="link-btn btn-msg" href="https://www.facebook.com/profile.php?id=100084226247380" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.42 3.13 7.17.16.15.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.98-.87c.17-.08.37-.1.55-.05.97.27 2 .41 3.07.41 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm5.99 7.46-2.93 4.65c-.47.74-1.47.92-2.18.39l-2.35-1.76a.6.6 0 0 0-.72 0l-3.17 2.4c-.42.32-.98-.18-.7-.63l2.93-4.65c.47-.74 1.47-.92 2.18-.39l2.35 1.76a.6.6 0 0 0 .72 0l3.17-2.4c.42-.32.98.18.7.63z"/>
+              </svg>
+              Messenger
+            </a>
+
+            <a class="link-btn btn-viber" href="viber://chat?number=%2B959787061440">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.4 3.6C17.4 2.1 14.8 1.9 12 1.9c-5.4 0-9.4 3.3-9.8 8.3-.2 2.8.8 5.2 2.7 6.8l-.6 3.5c-.1.4.3.7.7.5l3.8-1.8c1 .3 2.1.4 3.2.4 5.4 0 9.4-3.3 9.8-8.3.2-2.6-.7-4.8-2.5-6.1zm-2.3 11.4c-.4.9-1.5 1.3-2.4 1-2.5-.9-4.9-2.8-6.7-5.3-.6-.8-.6-1.9.1-2.6l.6-.6c.3-.3.8-.3 1.1.1l1.1 1.5c.2.3.2.8-.1 1.1l-.4.4c.7 1.1 1.6 2 2.7 2.7l.4-.4c.3-.3.8-.3 1.1-.1l1.5 1.1c.4.2.4.7.1 1.1z"/>
+              </svg>
+              Viber: 09787061440
+            </a>
           </div>
         </div>
       </div>
@@ -409,7 +472,7 @@
       } else {
         setStatus(
           "warn",
-          "PENDING ဖြစ်နေပါသည်။ 09787061440 (KPay/CB Pay) ငွေလွှဲ screenshot ကို Telegram, Messenger သို့မဟုတ် Viber သို့ ပို့ပေးပါ။"
+          "PENDING ဖြစ်နေပါသည်။ 09787061440 (KBZPay / CBPay) ငွေလွှဲ screenshot ကို Telegram, Messenger သို့မဟုတ် Viber သို့ ပို့ပေးပါ။"
         );
         lockLectures();
       }
@@ -441,7 +504,6 @@
         return;
       }
 
-      // Optional: insert PENDING record if RLS allows
       await supabase.from("module_access").insert({
         email,
         module_code: MODULE_CODE,
