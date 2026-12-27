@@ -422,8 +422,8 @@
     openRegisterFormBtn.addEventListener("click", showRegisterMode);
     backToLoginBtn.addEventListener("click", showLoginMode);
 
-    function toAuthEmail(email) {
-      const val = (email || "").trim().toLowerCase();
+    function toAuthEmail(emailorphone) {
+      const val = (emailorphone || "").trim().toLowerCase();
       if (val.includes("@")) return val;
       const digits = val.replace(/\D/g, "");
       return `${digits}@phone.phys101.local`;
