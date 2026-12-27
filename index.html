@@ -54,24 +54,32 @@
             z-index: 0;
         }
 
-        @media (max-width: 768px) {
-  .brand-container {
-    max-width: 100%;
-    margin: 0 auto 10px;
-    padding-left: 4px;
-  }
+          @media (max-width: 768px) {
+    .hero-bg-photo {
+      left: 0;
+      right: 0;
+      width: 100%;
+      object-position: center 20%;
+      opacity: 0.52;
+    }
 
-  .brand-logo-wrap {
-    width: 36px;
-    height: 36px;
-    border-width: 2px;
-  }
+    .brand-container {
+      max-width: 100%;
+      margin: 0 auto 10px;
+      padding-left: 4px;
+    }
 
-  .hero-content {
-    margin: 0 auto;
-    padding-top: 6px;
+    .brand-logo-wrap {
+      width: 33px;
+      height: 33px;
+      border-width: 2px;
+    }
+
+    .hero-content {
+      margin: 0 auto;
+      padding-top: 6px;
+    }
   }
-}
 
         .hero::after {
             content: "";
