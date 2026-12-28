@@ -628,6 +628,59 @@ footer {
   color: var(--text-muted, #526074);
   line-height: 1.6;
 }
+  .instructor-section {
+  max-width: 980px;
+  margin: 28px auto 36px;
+  padding: 0 18px;
+}
+
+.instructor-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-soft, #e5e7eb);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(5, 12, 26, 0.05);
+}
+
+.instructor-photo {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  border: 2px solid var(--gold-main, #d4af37);
+  flex-shrink: 0;
+}
+
+.instructor-info h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--navy-deep, #050c1a);
+}
+
+.instructor-degree {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-mid, #0c1f3d);
+}
+
+.instructor-info p {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted, #526074);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .instructor-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}  
     </style>
 </head>
 <body>
@@ -849,6 +902,24 @@ footer {
       <summary>Cardiovascular နဲ့ Renal Module တွေ ဘယ်တော့ထွက်မလဲ?</summary>
       <p>လက်ရှိတွင် Respiratory Physiology Module ကို စတင်ဖွင့်လှစ်ထားပြီး Cardiovascular နှင့် Renal Module များကို အစီအစဉ်အတိုင်း ဆက်လက်ထည့်သွင်းသွားပါမည်။</p>
     </details>
+  </div>
+</section>
+
+    <section class="instructor-section" aria-label="သင်ကြားသူ ဆရာအကြောင်း">
+  <div class="section-heading">
+    <h2>About Instructor</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="instructor-card">
+    <img src="assets/instructor.jpg" alt="Dr. Tein Hlyun Min" class="instructor-photo" />
+    <div class="instructor-info">
+      <h3>Dr. Tein Hlyun Min</h3>
+      <div class="instructor-degree">M.B.,B.S., M.Med.Sc (Physiology)</div>
+      <p>
+        Concept-Based Medical Physiology သင်ခန်းစာများကို မြန်မာဘာသာဖြင့် ရှင်းလင်းလွယ်ကူစွာ
+        နားလည်နိုင်ရန် ပြင်ဆင်သင်ကြားပေးနေပါသည်။
+      </p>
+    </div>
   </div>
 </section>
     
