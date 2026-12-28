@@ -588,6 +588,46 @@ footer {
     grid-template-columns: 1fr !important;
   }
 }
+.faq-section {
+  max-width: 980px;
+  margin: 28px auto 36px;
+  padding: 0 18px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-soft, #e5e7eb);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--navy-deep, #050c1a);
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] {
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted, #526074);
+  line-height: 1.6;
+}
     </style>
 </head>
 <body>
@@ -786,7 +826,32 @@ footer {
     </div>
   </div>
 </section>        
-   
+
+    <section class="faq-section" aria-label="မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ">
+  <div class="section-heading">
+    <h2>မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ (FAQ)</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>တစ်ခါဝယ်ယူထားရင် ဘယ်လောက်ကြာကြာ ကြည့်လို့ရပါလဲ?</summary>
+      <p>သက်ဆိုင်ရာ Module (ဥပမာ Respiratory) ရဲ့ Full Lectures ကို ဝယ်ယူထားသော Email အကောင့်ဖြင့် Lifetime Access ကြည့်ရှုနိုင်ပါသည်။</p>
+    </details>
+    <details class="faq-item">
+      <summary>ငွေလွှဲပြီး ဘယ်လောက်ကြာရင် ကြည့်ခွင့်ရမလဲ?</summary>
+      <p>KBZPay / CBPay (35,000 Ks) screenshot နှင့် Register လုပ်ထားသော Email ကို ပို့ပေးပြီးနောက် Admin ဘက်မှ စစ်ဆေးအတည်ပြုပြီးသည်နှင့် ကြည့်ရှုနိုင်ပါသည်။</p>
+    </details>
+    <details class="faq-item">
+      <summary>ဖုန်း၊ iPad သို့မဟုတ် Computer တွေနဲ့ ကြည့်လို့ရလား?</summary>
+      <p>ရပါတယ်။ Browser ရှိသည့် ဖုန်း၊ iPad နှင့် Computer များမှ မိမိ Email ဖြင့် Log In ဝင်ပြီး လေ့လာနိုင်ပါသည်။</p>
+    </details>
+    <details class="faq-item">
+      <summary>Cardiovascular နဲ့ Renal Module တွေ ဘယ်တော့ထွက်မလဲ?</summary>
+      <p>လက်ရှိတွင် Respiratory Physiology Module ကို စတင်ဖွင့်လှစ်ထားပြီး Cardiovascular နှင့် Renal Module များကို အစီအစဉ်အတိုင်း ဆက်လက်ထည့်သွင်းသွားပါမည်။</p>
+    </details>
+  </div>
+</section>
+    
     <footer>
         <p>© 2026 <strong>PHYSIOLOGY101</strong> — Per-Module Lifetime Access • Concept-Based Medical Physiology</p>
     </footer>
