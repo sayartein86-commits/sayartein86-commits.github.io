@@ -690,13 +690,20 @@ footer {
   height: 50px;
 }
 
+.grid .support-card,
 .support-card {
-  border: 1px dashed rgba(212, 175, 55, 0.45);
-}      
- .card-btn-primary {
-  background: var(--navy-mid, #0c1f3d);
-  color: var(--gold-bright, #f7d97a);
-}   
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  border: 1px dashed rgba(212, 175, 55, 0.45) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.support-card .card-links {
+  margin-top: auto;
+}
     </style>
 </head>
 <body>
